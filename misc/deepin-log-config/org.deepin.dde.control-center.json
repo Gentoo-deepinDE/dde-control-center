@@ -1,0 +1,14 @@
+{
+    "name": "org.deepin.dde.control-center",
+    "group": "dde",
+    "submodules": [
+        {
+            "name": "org.deepin.dde.control-center",
+            "filter": "*",
+            "exec": "/usr/libexec/deepin/dde-control-center",
+            "logType": "journal"
+        }
+    ],
+    "visible": 1,
+    "version": "V1.0"
+}
