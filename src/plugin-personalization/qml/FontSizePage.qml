@@ -29,6 +29,7 @@ DccObject {
             D.TipsSlider {
                 id: fontSizeSlider
                 readonly property var fontSizeModel: [11, 12, 13, 14, 15, 16, 18, 20]
+                property bool uiReady: false
                 Layout.preferredHeight: 90
                 Layout.alignment: Qt.AlignCenter
                 Layout.margins: 10
@@ -51,11 +52,14 @@ DccObject {
                     D.SliderTipItem {text: fontSizeSlider.fontSizeModel[7]; highlight: fontSizeSlider.slider.value === 7}
                 ]
                 slider.onValueChanged: {
-                    dccData.worker.setFontSize(fontSizeSlider.fontSizeModel[fontSizeSlider.slider.value])
+                    if (!uiReady || slider.value < 0 || slider.value >= fontSizeModel.length)
+                        return
+                    dccData.worker.setFontSize(fontSizeModel[slider.value])
                 }
 
                 Component.onCompleted: {
                     slider.value = fontSizeModel.indexOf(dccData.model.fontSizeModel.size)
+                    uiReady = true
                 }
             }
         }
@@ -76,7 +80,11 @@ DccObject {
             textRole: "Name"
             valueRole: "Id"
             currentIndex: indexOfValue(dccData.model.standardFontModel.fontName)
-            onCurrentIndexChanged: {
+            onActivated: {
+                if (currentIndex < 0 || currentIndex >= model.length)
+                    return
+                if (!model[currentIndex] || !model[currentIndex].Id)
+                    return
                 dccData.worker.setDefault(model[currentIndex]);
             }
 
@@ -106,7 +114,11 @@ DccObject {
             textRole: "Name"
             valueRole: "Id"
             currentIndex: indexOfValue(dccData.model.monoFontModel.fontName)
-            onCurrentIndexChanged: {
+            onActivated: {
+                if (currentIndex < 0 || currentIndex >= model.length)
+                    return
+                if (!model[currentIndex] || !model[currentIndex].Id)
+                    return
                 dccData.worker.setDefault(model[currentIndex]);
             }
 
