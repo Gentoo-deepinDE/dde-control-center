@@ -19,6 +19,7 @@ public Q_SLOTS:
     void setWindowEffect(int value) override;
     void setMovedWindowOpacity(bool value) override;
     void setWobblyWindows(bool value) override;
+    void setCloseShatter(bool value) override;
     void setMiniEffect(int effect) override;
     virtual void setWallpaperForMonitor(const QString &screen, const QString &url, PersonalizationExport::WallpaperSetOption option, PersonalizationExport::WallpaperSetType type = PersonalizationExport::Type_Image) override;
     void setBackgroundForMonitor(const QString &screenName, const QString &url, PersonalizationExport::WallpaperSetType type = PersonalizationExport::Type_Image) override;

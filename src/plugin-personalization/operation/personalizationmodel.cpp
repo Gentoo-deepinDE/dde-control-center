@@ -142,6 +142,14 @@ void PersonalizationModel::setIsWobblyWindows(bool value)
     }
 }
 
+void PersonalizationModel::setIsCloseShatter(bool value)
+{
+    if (m_isCloseShatter != value) {
+        m_isCloseShatter = value;
+        Q_EMIT closeShatterChanged(value);
+    }
+}
+
 void PersonalizationModel::setWindowEffectType(int windowEffectType)
 {
     if (m_windowEffectType == windowEffectType)

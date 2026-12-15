@@ -4121,6 +4121,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>移動視窗時產生慣性晃動效果</translation>
     </message>
     <message>
+        <source>Window close shatter effect</source>
+        <translation>視窗關閉碎裂效果</translation>
+    </message>
+    <message>
+        <source>Break closing windows into falling pieces</source>
+        <translation>關閉視窗時讓視窗碎裂並掉落</translation>
+    </message>
+    <message>
         <source>Window Minimize Effect</source>
         <translation>最小化時效果</translation>
     </message>

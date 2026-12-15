@@ -24,6 +24,7 @@ constexpr auto ORG_KDE_KWIN = "org.kde.kwin";
 constexpr auto ORG_KDE_KWIN_COMPOSITING = "org.kde.kwin.compositing";
 constexpr auto EffectMoveWindowArg = "kwin4_effect_translucency";
 constexpr auto EffectWobblyWindowsArg = "wobblywindows";
+constexpr auto EffectCloseShatterArg = "fallapart";
 constexpr auto EffectMiniLampArg = "magiclamp";
 constexpr auto EffectMiniScaleArg = "kwin4_effect_scale";
 
@@ -46,13 +47,14 @@ void X11Worker::active()
     m_personalizationDBusProxy->isEffectLoaded(EffectMiniLampArg, this, SLOT(onMiniEffectChanged(bool)));
     m_model->setIsMoveWindow(m_personalizationDBusProxy->isEffectLoaded(EffectMoveWindowArg));
     m_model->setIsWobblyWindows(m_personalizationDBusProxy->isEffectLoaded(EffectWobblyWindowsArg));
+    m_model->setIsCloseShatter(m_personalizationDBusProxy->isEffectLoaded(EffectCloseShatterArg));
 
     loadSupportedEffects();
 }
 
 void X11Worker::loadSupportedEffects()
 {
-    const QStringList effectNames = {EffectMiniLampArg, EffectMiniScaleArg, EffectMoveWindowArg, EffectWobblyWindowsArg};
+    const QStringList effectNames = {EffectMiniLampArg, EffectMiniScaleArg, EffectMoveWindowArg, EffectWobblyWindowsArg, EffectCloseShatterArg};
     for (const QString &effectName : effectNames) {
         auto *watcher = new QDBusPendingCallWatcher(
             m_personalizationDBusProxy->isEffectSupportedAsync(effectName), this);
@@ -146,6 +148,24 @@ void X11Worker::setWobblyWindows(bool value)
         const bool isLoaded = m_personalizationDBusProxy->isEffectLoaded(EffectWobblyWindowsArg);
         qCDebug(DdcPersonnalizationX11Worker) << "Wobbly windows switch WM, load effect: " << isLoaded;
         m_model->setIsWobblyWindows(isLoaded);
+    });
+}
+
+void X11Worker::setCloseShatter(bool value)
+{
+    if (m_model->getIsCloseShatter() == value)
+        return;
+
+    if (value) {
+        m_personalizationDBusProxy->loadEffect(EffectCloseShatterArg);
+    } else {
+        m_personalizationDBusProxy->unloadEffect(EffectCloseShatterArg);
+    }
+
+    QTimer::singleShot(55, this, [this] {
+        const bool isLoaded = m_personalizationDBusProxy->isEffectLoaded(EffectCloseShatterArg);
+        qCDebug(DdcPersonnalizationX11Worker) << "Close shatter switch WM, load effect: " << isLoaded;
+        m_model->setIsCloseShatter(isLoaded);
     });
 }
 

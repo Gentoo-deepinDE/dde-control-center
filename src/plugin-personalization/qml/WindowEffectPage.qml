@@ -162,6 +162,26 @@ DccObject {
         }
 
         DccObject {
+            accessibleId: "PersonalizationCloseShatter"
+            name: "closeShatter"
+            parentName: "personalization/windowEffect/windowSettingsGroup"
+            displayName: qsTr("Window close shatter effect")
+            description: qsTr("Break closing windows into falling pieces")
+            visible: dccData.platformName() === "wayland"
+                    || (dccData.model.windowEffectType < InterfaceEffectListview.WindowEffectType.Normal
+                        && dccData.model.supportEffects.indexOf("fallapart") !== -1)
+            weight: 4
+            pageType: DccObject.Editor
+            page: D.Switch {
+                Accessible.id: "WindowEffectPage_CloseShatterSwitch"
+                checked: dccData.model.isCloseShatter
+                onCheckedChanged: {
+                    dccData.worker.setCloseShatter(checked)
+                }
+            }
+        }
+
+        DccObject {
             accessibleId: "PersonalizationMinimizeEffect"
             id: minimizeEffectObject
             property var supportEffects: dccData.model.supportEffects
@@ -171,7 +191,7 @@ DccObject {
             visible: dccData.model.windowEffectType <= InterfaceEffectListview.WindowEffectType.Best 
                     && dccData.platformName() !== "wayland"
                     && (supportEffects.indexOf("kwin4_effect_scale") !== -1 || supportEffects.indexOf("magiclamp") !== -1)
-            weight: 4
+            weight: 5
             pageType: DccObject.Editor
             page: CustomComboBox {
                 accessibleId: "PersonalizationMinimizeEffectBox"

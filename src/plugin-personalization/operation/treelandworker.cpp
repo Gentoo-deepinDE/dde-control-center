@@ -52,6 +52,7 @@ constexpr char TreelandAppId[] = "org.deepin.dde.treeland";
 constexpr char TreelandUserConfig[] = "org.deepin.dde.treeland.user";
 constexpr char EffectWindowDragTranslucencyKey[] = "effectWindowDragTranslucency";
 constexpr char EffectWindowWobbleKey[] = "effectWindowWobble";
+constexpr char EffectWindowCloseShatterKey[] = "effectWindowCloseShatter";
 
 QString globalThemeBaseId(QString themeId)
 {
@@ -112,6 +113,8 @@ void TreeLandWorker::initTreelandEffectConfig()
         m_treelandUserConfig->value(EffectWindowDragTranslucencyKey, true).toBool());
     m_model->setIsWobblyWindows(
         m_treelandUserConfig->value(EffectWindowWobbleKey, true).toBool());
+    m_model->setIsCloseShatter(
+        m_treelandUserConfig->value(EffectWindowCloseShatterKey, true).toBool());
 
     connect(m_treelandUserConfig, &Dtk::Core::DConfig::valueChanged, this,
             [this](const QString &key) {
@@ -120,6 +123,9 @@ void TreeLandWorker::initTreelandEffectConfig()
                         m_treelandUserConfig->value(key, true).toBool());
                 } else if (key == QLatin1String(EffectWindowWobbleKey)) {
                     m_model->setIsWobblyWindows(
+                        m_treelandUserConfig->value(key, true).toBool());
+                } else if (key == QLatin1String(EffectWindowCloseShatterKey)) {
+                    m_model->setIsCloseShatter(
                         m_treelandUserConfig->value(key, true).toBool());
                 }
             });
@@ -143,6 +149,16 @@ void TreeLandWorker::setWobblyWindows(bool value)
     if (m_treelandUserConfig && m_treelandUserConfig->isValid())
         m_treelandUserConfig->setValue(EffectWindowWobbleKey, value);
     m_model->setIsWobblyWindows(value);
+}
+
+void TreeLandWorker::setCloseShatter(bool value)
+{
+    if (m_model->getIsCloseShatter() == value)
+        return;
+
+    if (m_treelandUserConfig && m_treelandUserConfig->isValid())
+        m_treelandUserConfig->setValue(EffectWindowCloseShatterKey, value);
+    m_model->setIsCloseShatter(value);
 }
 
 void TreeLandWorker::setDesktopWallpaperCustomized(bool customized)

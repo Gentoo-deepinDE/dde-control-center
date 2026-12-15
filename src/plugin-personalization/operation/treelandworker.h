@@ -81,6 +81,7 @@ public:
 
     void setMovedWindowOpacity(bool value) override;
     void setWobblyWindows(bool value) override;
+    void setCloseShatter(bool value) override;
 
     void setWindowRadius(int radius) override;
     int windowRadius() const { return m_windowRadius; }

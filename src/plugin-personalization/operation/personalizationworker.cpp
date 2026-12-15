@@ -504,6 +504,11 @@ void PersonalizationWorker::setWobblyWindows(bool)
 
 }
 
+void PersonalizationWorker::setCloseShatter(bool)
+{
+
+}
+
 void PersonalizationWorker::setOpacity(int opacity)
 {
     m_personalizationDBusProxy->setOpacity(sliderValutToOpacity(opacity));

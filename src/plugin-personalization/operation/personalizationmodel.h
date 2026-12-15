@@ -28,6 +28,7 @@ class PersonalizationModel : public QObject
     Q_PROPERTY(int titleBarHeight READ getTitleBarHeight WRITE setTitleBarHeight NOTIFY titleBarHeightChanged)
     Q_PROPERTY(bool isMoveWindow READ getIsMoveWindow WRITE setIsMoveWindow NOTIFY moveWindowChanged)
     Q_PROPERTY(bool isWobblyWindows READ getIsWobblyWindows WRITE setIsWobblyWindows NOTIFY wobblyWindowsChanged)
+    Q_PROPERTY(bool isCloseShatter READ getIsCloseShatter WRITE setIsCloseShatter NOTIFY closeShatterChanged)
     Q_PROPERTY(int windowEffectType READ windowEffectType WRITE setWindowEffectType NOTIFY windowEffectTypeChanged)
     Q_PROPERTY(QString activeColor READ getActiveColor WRITE setActiveColor NOTIFY onActiveColorChanged)
     Q_PROPERTY(QString scrollBarPolicyConfig READ getScrollBarPolicyConfig WRITE setScrollBarPolicyConfig NOTIFY scrollBarPolicyConfigChanged)
@@ -119,6 +120,9 @@ public:
     void setIsWobblyWindows(const bool isWobblyWindows);
     bool getIsWobblyWindows() const { return m_isWobblyWindows; };
 
+    void setIsCloseShatter(const bool isCloseShatter);
+    bool getIsCloseShatter() const { return m_isCloseShatter; };
+
     inline QString getScrollBarPolicyConfig() const { return m_scrollBarPolicyConfig; }
     void setScrollBarPolicyConfig(const QString &config);
 
@@ -188,6 +192,7 @@ Q_SIGNALS:
     void titleBarHeightChanged(int titleBarHeight);
     void moveWindowChanged(const bool isMoveWindow);
     void wobblyWindowsChanged(const bool isWobblyWindows);
+    void closeShatterChanged(const bool isCloseShatter);
     void windowEffectTypeChanged(int windowEffectType);
     void scrollBarPolicyConfigChanged(const QString &config);
     void compactDisplayConfigChanged(const QString &config);
@@ -232,6 +237,7 @@ private:
 
     bool m_isMoveWindow;
     bool m_isWobblyWindows = false;
+    bool m_isCloseShatter = false;
     double m_opacity;
     int m_miniEffect;
     QString m_activeColor;

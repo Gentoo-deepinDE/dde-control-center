@@ -66,6 +66,7 @@ public Q_SLOTS:
     virtual void setMiniEffect(int effect);
     virtual void setMovedWindowOpacity(bool value);
     virtual void setWobblyWindows(bool value);
+    virtual void setCloseShatter(bool value);
     virtual void setActiveColor(const QString &hexColor);
     virtual void setWindowRadius(int radius);
     virtual void setTitleBarHeight(int value);
