@@ -15,6 +15,8 @@
 #include <QScreen>
 #include <QColor>
 #include <DConfig>
+#include <DGuiApplicationHelper>
+#include <DPlatformTheme>
 
 #include "utils.hpp"
 #include <qpa/qplatformnativeinterface.h>
@@ -24,6 +26,8 @@
 #include "treelandworker.h"
 #include "operation/personalizationworker.h"
 #include "operation/model/thememodel.h"
+#include "operation/model/fontmodel.h"
+#include "operation/model/fontsizemodel.h"
 #include "operation/personalizationexport.hpp"
 
 #define TYPEWALLPAPER           "wallpaper"
@@ -44,6 +48,10 @@ namespace {
 constexpr char DccAppId[] = "org.deepin.dde.control-center";
 constexpr char PersonalizationConfig[] = "org.deepin.dde.control-center.personalization";
 constexpr char TreelandDesktopWallpaperCustomizedKey[] = "treelandDesktopWallpaperCustomized";
+constexpr char TreelandAppId[] = "org.deepin.dde.treeland";
+constexpr char TreelandUserConfig[] = "org.deepin.dde.treeland.user";
+constexpr char EffectWindowDragTranslucencyKey[] = "effectWindowDragTranslucency";
+constexpr char EffectWindowWobbleKey[] = "effectWindowWobble";
 
 QString globalThemeBaseId(QString themeId)
 {
@@ -61,6 +69,7 @@ TreeLandWorker::TreeLandWorker(PersonalizationModel *model, QObject *parent)
 {
 #ifdef Enable_Treeland
     initDConfig();
+    initTreelandEffectConfig();
 #endif
 }
 
@@ -89,6 +98,51 @@ void TreeLandWorker::initDConfig()
     }
 
     m_desktopWallpaperCustomized = m_dconfig->value(TreelandDesktopWallpaperCustomizedKey, false).toBool();
+}
+
+void TreeLandWorker::initTreelandEffectConfig()
+{
+    m_treelandUserConfig = Dtk::Core::DConfig::create(TreelandAppId, TreelandUserConfig, QString(), this);
+    if (!m_treelandUserConfig || !m_treelandUserConfig->isValid()) {
+        qCWarning(DdcPersonnalizationTreelandWorker) << "Failed to create Treeland user effect DConfig";
+        return;
+    }
+
+    m_model->setIsMoveWindow(
+        m_treelandUserConfig->value(EffectWindowDragTranslucencyKey, true).toBool());
+    m_model->setIsWobblyWindows(
+        m_treelandUserConfig->value(EffectWindowWobbleKey, true).toBool());
+
+    connect(m_treelandUserConfig, &Dtk::Core::DConfig::valueChanged, this,
+            [this](const QString &key) {
+                if (key == QLatin1String(EffectWindowDragTranslucencyKey)) {
+                    m_model->setIsMoveWindow(
+                        m_treelandUserConfig->value(key, true).toBool());
+                } else if (key == QLatin1String(EffectWindowWobbleKey)) {
+                    m_model->setIsWobblyWindows(
+                        m_treelandUserConfig->value(key, true).toBool());
+                }
+            });
+}
+
+void TreeLandWorker::setMovedWindowOpacity(bool value)
+{
+    if (m_model->getIsMoveWindow() == value)
+        return;
+
+    if (m_treelandUserConfig && m_treelandUserConfig->isValid())
+        m_treelandUserConfig->setValue(EffectWindowDragTranslucencyKey, value);
+    m_model->setIsMoveWindow(value);
+}
+
+void TreeLandWorker::setWobblyWindows(bool value)
+{
+    if (m_model->getIsWobblyWindows() == value)
+        return;
+
+    if (m_treelandUserConfig && m_treelandUserConfig->isValid())
+        m_treelandUserConfig->setValue(EffectWindowWobbleKey, value);
+    m_model->setIsWobblyWindows(value);
 }
 
 void TreeLandWorker::setDesktopWallpaperCustomized(bool customized)
@@ -635,6 +689,38 @@ void TreeLandWorker::active()
     });
 
     PersonalizationWorker::active();
+
+    // In a Treeland session the compositor's user configuration is the
+    // authoritative font state.  dtkgui already listens to
+    // treeland-appearance-v1 and exposes the current values through
+    // DPlatformTheme; use that instead of the compatibility values from
+    // dde-appearance, which can lag behind or reject a font change.
+    if (auto *theme = Dtk::Gui::DGuiApplicationHelper::instance()->applicationTheme()) {
+        auto applyThemeFonts = [this, theme]() {
+            const QString font = QString::fromUtf8(theme->fontName());
+            if (!font.isEmpty())
+                m_model->getStandFontModel()->setFontName(font);
+
+            const QString monoFont = QString::fromUtf8(theme->monoFontName());
+            if (!monoFont.isEmpty())
+                m_model->getMonoFontModel()->setFontName(monoFont);
+
+            if (theme->fontPointSize() > 0)
+                m_model->getFontSizeModel()->setFontSize(
+                    static_cast<int>(ptToPx(theme->fontPointSize())));
+        };
+
+        if (!m_appThemeFontsConnected) {
+            m_appThemeFontsConnected = true;
+            connect(theme, &Dtk::Gui::DPlatformTheme::fontNameChanged,
+                    this, [applyThemeFonts](const QByteArray &) { applyThemeFonts(); });
+            connect(theme, &Dtk::Gui::DPlatformTheme::monoFontNameChanged,
+                    this, [applyThemeFonts](const QByteArray &) { applyThemeFonts(); });
+            connect(theme, &Dtk::Gui::DPlatformTheme::fontPointSizeChanged,
+                    this, [applyThemeFonts](qreal) { applyThemeFonts(); });
+        }
+        applyThemeFonts();
+    }
 
     m_globalTheme = m_model->getGlobalThemeModel()->getDefault();
 }

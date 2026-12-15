@@ -266,7 +266,7 @@ void DccScreenPrivate::updateRateList()
     Resolution currentMode = monitor()->currentMode();
     for (auto mode : monitor()->modeList()) {
         if (mode.width() == currentMode.width() && mode.height() == currentMode.height()) {
-            double rate = qRound(mode.rate() * 100) / 100.0;
+            const double rate = mode.rate();
             if (!rateList.contains(rate)) {
                 rateList.append(rate);
             }

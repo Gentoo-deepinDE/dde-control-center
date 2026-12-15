@@ -79,6 +79,9 @@ public:
     void setTitleBarHeight(int value) override;
     int titleBarHeight() const { return m_titleBarHeight; }
 
+    void setMovedWindowOpacity(bool value) override;
+    void setWobblyWindows(bool value) override;
+
     void setWindowRadius(int radius) override;
     int windowRadius() const { return m_windowRadius; }
 
@@ -110,6 +113,7 @@ private:
     void applyGlobalTheme(KeyFile &theme, const QString &themeName, const QString &defaultTheme, const QString &themePath);
     void doSetByType(const QString &type, const QString &value);
     void initDConfig();
+    void initTreelandEffectConfig();
     void setDesktopWallpaperCustomized(bool customized);
 
 private:
@@ -117,6 +121,7 @@ private:
     QScopedPointer<TreelandAppearance> m_appearance;
     QScopedPointer<WallpaperManager> m_wallpaperManager;
     Dtk::Core::DConfig *m_dconfig = nullptr;
+    Dtk::Core::DConfig *m_treelandUserConfig = nullptr;
     QMap<QString, WallpaperContext *> m_wallpaperContexts;
 
     QMap<QString, WallpaperMetaData *> m_wallpapers;
@@ -135,6 +140,7 @@ private:
     QString m_globalTheme;
     bool m_compactDisplay;
     bool m_desktopWallpaperCustomized = false;
+    bool m_appThemeFontsConnected = false;
 #endif
 };
 

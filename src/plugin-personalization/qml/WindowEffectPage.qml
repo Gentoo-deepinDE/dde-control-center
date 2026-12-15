@@ -127,9 +127,9 @@ DccObject {
             name: "enableTransparentWhenMoveWindow"
             parentName: "personalization/windowEffect/windowSettingsGroup"
             displayName: qsTr("Enable transparent effects when moving windows")
-            visible: dccData.model.windowEffectType < InterfaceEffectListview.WindowEffectType.Normal 
-                    && dccData.platformName() !== "wayland" 
-                    && dccData.model.supportEffects.indexOf("kwin4_effect_translucency") !== -1
+            visible: dccData.platformName() === "wayland"
+                    || (dccData.model.windowEffectType < InterfaceEffectListview.WindowEffectType.Normal
+                        && dccData.model.supportEffects.indexOf("kwin4_effect_translucency") !== -1)
             weight: 2
             pageType: DccObject.Editor
             page: D.Switch {
@@ -147,9 +147,9 @@ DccObject {
             parentName: "personalization/windowEffect/windowSettingsGroup"
             displayName: qsTr("Wobbly windows")
             description: qsTr("Deform windows while they are moving")
-            visible: dccData.model.windowEffectType < InterfaceEffectListview.WindowEffectType.Normal
-                    && dccData.platformName() !== "wayland"
-                    && dccData.model.supportEffects.indexOf("wobblywindows") !== -1
+            visible: dccData.platformName() === "wayland"
+                    || (dccData.model.windowEffectType < InterfaceEffectListview.WindowEffectType.Normal
+                        && dccData.model.supportEffects.indexOf("wobblywindows") !== -1)
             weight: 3
             pageType: DccObject.Editor
             page: D.Switch {
