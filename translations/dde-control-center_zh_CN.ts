@@ -1094,6 +1094,11 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
         <source>Full name cannot contain colons</source>
         <translation>全名不能包含冒号</translation>
     </message>
+
+    <message>
+        <source>Set Up Security Questions for Password Reset</source>
+        <translation>设置安全问题用于重置密码</translation>
+    </message>
 </context>
 <context>
     <name>CustomAvatarCropper</name>
@@ -2376,6 +2381,19 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Reset password</source>
         <translation>重设密码</translation>
     </message>
+
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>重置密码设置</translation>
+    </message>
+    <message>
+        <source>For logging in when you forget your password</source>
+        <translation>用于在忘记密码时登录</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>去设置</translation>
+    </message>
 </context>
 <context>
     <name>LogoModule</name>
@@ -2391,8 +2409,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation>智能降噪</translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>噪音抑制</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2414,6 +2432,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>输入设备</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>智能降噪</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3108,6 +3131,70 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>%1 (%2)</source>
         <comment>Language and region name, e.g. Chinese (China)</comment>
         <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>你出生的城市的名称是什么？</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>你的母校名称是什么？</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>你最爱的人是谁？</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>你最喜欢的动物是什么？</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>你最喜欢的音乐是什么？</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>你的昵称叫什么？</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>重置密码</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Answer %1 (Required)</source>
+        <translation>答案%1（必填）</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>内容不能为空</translation>
+    </message>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>剩余尝试次数：%1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>尝试次数过多，请稍后再试。</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>尝试次数过多，请在 %1 分钟后重试。</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>一个或多个答案不正确，还可以尝试%1次！</translation>
+    </message>
+    <message>
+        <source>It cannot be empty</source>
+        <translation>内容不能为空</translation>
     </message>
 </context>
 <context>
@@ -4124,6 +4211,54 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>移动窗口时产生惯性晃动效果</translation>
     </message>
     <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>类平铺避让</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>类平铺避让</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>自动避让重叠窗口。这不是窗口平铺：不会改变平铺或最大化状态，也不会保存布局</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>堆叠窗口避让</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>切换到被遮挡的窗口时，原本压在它上面的窗口滑开并停留，前台窗口自身不动</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>碰撞推开</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>拖动或缩放窗口时把碰到的其他窗口推开</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>滑动特效</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>前滑特效</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>被遮挡的窗口提升到前台时，被提升的窗口自己滑出到最近空位，遮挡它的窗口不动</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>后滑特效</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>被遮挡的窗口提升到前台时，原本遮住它的窗口滑到最近一侧并停留，被提升的窗口自身不动</translation>
+    </message>
+    <message>
         <source>Window close shatter effect</source>
         <translation>窗口关闭碎裂效果</translation>
     </message>
@@ -4182,6 +4317,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Only suitable for application window title bars drawn by the window manager.</source>
         <translation>仅适用于窗口管理器绘制的应用标题栏</translation>
+    </message>
+    <message>
+        <source>Show application menu in the title bar</source>
+        <translation>标题栏显示应用菜单</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>仅适用于窗口管理器绘制的应用标题栏，重启应用生效</translation>
     </message>
     <message>
         <source>Extremely small</source>
@@ -4484,6 +4627,220 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>None</source>
         <translation>无</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionVerificationDialog</name>
+    <message>
+        <source>Remaining attempts: %1</source>
+        <translation>剩余尝试次数：%1</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again in %1 minutes.</source>
+        <translation>尝试次数过多，请在 %1 分钟后重试。</translation>
+    </message>
+    <message>
+        <source>Content cannot be empty</source>
+        <translation>内容不能为空</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>重置密码</translation>
+    </message>
+    <message>
+        <source>Please answer the following security questions to reset your password</source>
+        <translation>请回答以下安全问题，重置您的密码</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>问题%1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>答案%1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>必填</translation>
+    </message>
+    <message>
+        <source>Too many failed attempts. Please try again later.</source>
+        <translation>尝试次数过多，请稍后再试。</translation>
+    </message>
+    <message>
+        <source>One or more answers are incorrect. You can try %1 more times.</source>
+        <translation>一个或多个答案不正确，还可以尝试%1次！</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>确定</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordResetDialog</name>
+    <message>
+        <source>Password cannot be empty</source>
+        <translation>密码不能为空</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>密码不一致</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>密码提示对所有人可见，切勿包含具体密码信息</translation>
+    </message>
+    <message>
+        <source>Reset Password</source>
+        <translation>重置密码</translation>
+    </message>
+    <message>
+        <source>Resetting the password will clear the data stored in the keyring.</source>
+        <translation>重设密码将会清除密钥环内已存储的数据</translation>
+    </message>
+    <message>
+        <source>New password</source>
+        <translation>新密码</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>重复密码</translation>
+    </message>
+    <message>
+        <source>Password hint</source>
+        <translation>密码提示</translation>
+    </message>
+    <message>
+        <source>Failed to reset password, please try again.</source>
+        <translation>重置密码失败，请重试</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsLayout</name>
+    <message>
+        <source>What is the name of the city where you were born?</source>
+        <translation>你出生的城市的名称是什么？</translation>
+    </message>
+    <message>
+        <source>What is the name of your alma mater?</source>
+        <translation>你的母校名称是什么？</translation>
+    </message>
+    <message>
+        <source>Who is the person you love the most?</source>
+        <translation>你最爱的人是谁？</translation>
+    </message>
+    <message>
+        <source>What is your favorite animal?</source>
+        <translation>你最喜欢的动物是什么？</translation>
+    </message>
+    <message>
+        <source>What is your favorite music?</source>
+        <translation>你最喜欢的音乐是什么？</translation>
+    </message>
+    <message>
+        <source>What is your nickname?</source>
+        <translation>你的昵称叫什么？</translation>
+    </message>
+    <message>
+        <source>Please select question%1</source>
+        <translation>请选择安全问题%1</translation>
+    </message>
+    <message>
+        <source>Please select a security question first</source>
+        <translation>请先选择安全问题</translation>
+    </message>
+    <message>
+        <source>This field is required</source>
+        <translation>此字段必填</translation>
+    </message>
+    <message>
+        <source>question%1</source>
+        <translation>问题%1</translation>
+    </message>
+    <message>
+        <source>answer%1</source>
+        <translation>答案%1</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>必填</translation>
+    </message>
+    <message>
+        <source>Answer cannot exceed 30 characters</source>
+        <translation>答案不能超过30个字符</translation>
+    </message>
+</context>
+<context>
+    <name>SecurityQuestionsDialog</name>
+    <message>
+        <source>Password Reset Settings</source>
+        <translation>重置密码设置</translation>
+    </message>
+    <message>
+        <source>If you forget your password, you can reset it via the following security questions</source>
+        <translation>如果忘记密码，可通过验证以下安全问题重置密码</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordWidget</name>
+    <message>
+        <source>New Password</source>
+        <translation>新密码</translation>
+    </message>
+    <message>
+        <source>Repeat Password</source>
+        <translation>重复密码</translation>
+    </message>
+    <message>
+        <source>Password Hint</source>
+        <translation>密码提示</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>必填</translation>
+    </message>
+    <message>
+        <source>Optional</source>
+        <translation>选填</translation>
+    </message>
+    <message>
+        <source>Passwords do not match</source>
+        <translation>密码不一致</translation>
+    </message>
+    <message>
+        <source>The hint is visible to all users. Do not include the password here.</source>
+        <translation>密码提示对所有人可见，切勿包含具体密码信息</translation>
+    </message>
+</context>
+<context>
+    <name>dcc::widgets::SecurityLevelItem</name>
+    <message>
+        <source>Weak</source>
+        <translation>强度低</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>强度中</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>强度高</translation>
     </message>
 </context>
 </TS>

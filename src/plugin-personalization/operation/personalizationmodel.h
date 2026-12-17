@@ -26,9 +26,16 @@ class PersonalizationModel : public QObject
     Q_PROPERTY(bool compactDisplay READ getCompactDisplay WRITE setCompactDisplay NOTIFY compactDisplayChanged)
     Q_PROPERTY(int scrollBarPolicy READ getScrollBarPolicy WRITE setScrollBarPolicy NOTIFY scrollBarPolicyChanged)
     Q_PROPERTY(int titleBarHeight READ getTitleBarHeight WRITE setTitleBarHeight NOTIFY titleBarHeightChanged)
+    Q_PROPERTY(bool globalMenu READ getGlobalMenu WRITE setGlobalMenu NOTIFY globalMenuChanged)
+    Q_PROPERTY(bool globalMenuSupported READ getGlobalMenuSupported NOTIFY globalMenuSupportedChanged)
     Q_PROPERTY(bool isMoveWindow READ getIsMoveWindow WRITE setIsMoveWindow NOTIFY moveWindowChanged)
     Q_PROPERTY(bool isWobblyWindows READ getIsWobblyWindows WRITE setIsWobblyWindows NOTIFY wobblyWindowsChanged)
     Q_PROPERTY(bool isCloseShatter READ getIsCloseShatter WRITE setIsCloseShatter NOTIFY closeShatterChanged)
+    Q_PROPERTY(bool isWindowAvoidance READ getIsWindowAvoidance NOTIFY windowAvoidanceChanged)
+    Q_PROPERTY(bool isWindowStackedAvoidance READ getIsWindowStackedAvoidance WRITE setIsWindowStackedAvoidance NOTIFY windowStackedAvoidanceChanged)
+    Q_PROPERTY(bool isWindowCollisionPush READ getIsWindowCollisionPush WRITE setIsWindowCollisionPush NOTIFY windowCollisionPushChanged)
+    Q_PROPERTY(bool isWindowSlideFront READ getIsWindowSlideFront WRITE setIsWindowSlideFront NOTIFY windowSlideFrontChanged)
+    Q_PROPERTY(bool isWindowSlideBack READ getIsWindowSlideBack WRITE setIsWindowSlideBack NOTIFY windowSlideBackChanged)
     Q_PROPERTY(int windowEffectType READ windowEffectType WRITE setWindowEffectType NOTIFY windowEffectTypeChanged)
     Q_PROPERTY(QString activeColor READ getActiveColor WRITE setActiveColor NOTIFY onActiveColorChanged)
     Q_PROPERTY(QString scrollBarPolicyConfig READ getScrollBarPolicyConfig WRITE setScrollBarPolicyConfig NOTIFY scrollBarPolicyConfigChanged)
@@ -114,6 +121,12 @@ public:
     inline int getTitleBarHeight() const { return m_titleBarHeight; }
     void setTitleBarHeight(int titleBarHeight);
 
+    inline bool getGlobalMenu() const { return m_globalMenu; }
+    void setGlobalMenu(bool globalMenu);
+
+    inline bool getGlobalMenuSupported() const { return m_globalMenuSupported; }
+    void setGlobalMenuSupported(bool supported);
+
     void setIsMoveWindow(const bool isMoveWindow);
     bool getIsMoveWindow() const { return m_isMoveWindow; };
 
@@ -122,6 +135,20 @@ public:
 
     void setIsCloseShatter(const bool isCloseShatter);
     bool getIsCloseShatter() const { return m_isCloseShatter; };
+
+    bool getIsWindowAvoidance() const { return m_isWindowStackedAvoidance || m_isWindowCollisionPush; };
+
+    void setIsWindowStackedAvoidance(const bool value);
+    bool getIsWindowStackedAvoidance() const { return m_isWindowStackedAvoidance; };
+
+    void setIsWindowCollisionPush(const bool value);
+    bool getIsWindowCollisionPush() const { return m_isWindowCollisionPush; };
+
+    void setIsWindowSlideFront(const bool value);
+    bool getIsWindowSlideFront() const { return m_isWindowSlideFront; };
+
+    void setIsWindowSlideBack(const bool value);
+    bool getIsWindowSlideBack() const { return m_isWindowSlideBack; };
 
     inline QString getScrollBarPolicyConfig() const { return m_scrollBarPolicyConfig; }
     void setScrollBarPolicyConfig(const QString &config);
@@ -190,9 +217,16 @@ Q_SIGNALS:
     void compactDisplayChanged(bool value);
     void scrollBarPolicyChanged(int policy);
     void titleBarHeightChanged(int titleBarHeight);
+    void globalMenuChanged(bool globalMenu);
+    void globalMenuSupportedChanged(bool supported);
     void moveWindowChanged(const bool isMoveWindow);
     void wobblyWindowsChanged(const bool isWobblyWindows);
     void closeShatterChanged(const bool isCloseShatter);
+    void windowAvoidanceChanged(const bool value);
+    void windowStackedAvoidanceChanged(const bool value);
+    void windowCollisionPushChanged(const bool value);
+    void windowSlideFrontChanged(const bool value);
+    void windowSlideBackChanged(const bool value);
     void windowEffectTypeChanged(int windowEffectType);
     void scrollBarPolicyConfigChanged(const QString &config);
     void compactDisplayConfigChanged(const QString &config);
@@ -238,6 +272,10 @@ private:
     bool m_isMoveWindow;
     bool m_isWobblyWindows = false;
     bool m_isCloseShatter = false;
+    bool m_isWindowStackedAvoidance = false;
+    bool m_isWindowCollisionPush = false;
+    bool m_isWindowSlideFront = false;
+    bool m_isWindowSlideBack = false;
     double m_opacity;
     int m_miniEffect;
     QString m_activeColor;
@@ -245,6 +283,8 @@ private:
     bool m_compactDisplay;
     int m_scrollBarPolicy;
     int m_titleBarHeight;
+    bool m_globalMenu = false;
+    bool m_globalMenuSupported = false;
     int m_windowEffectType;
 
     QString m_scrollBarPolicyConfig;

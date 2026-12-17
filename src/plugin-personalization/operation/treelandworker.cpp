@@ -2,14 +2,13 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include <QtWaylandClient/private/qwaylandsurface_p.h>
-#include <QtWaylandClient/private/qwaylandwindow_p.h>
 #include <QGuiApplication>
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
 #include <QLoggingCategory>
+#include <QSignalBlocker>
 #include <QDebug>
 #include <QDir>
 #include <QScreen>
@@ -20,9 +19,6 @@
 
 #include "utils.hpp"
 #include <qpa/qplatformnativeinterface.h>
-#include <private/qguiapplication_p.h>
-#include <private/qwaylandintegration_p.h>
-#include <private/qwaylandwindow_p.h>
 #include "treelandworker.h"
 #include "operation/personalizationworker.h"
 #include "operation/model/thememodel.h"
@@ -53,6 +49,10 @@ constexpr char TreelandUserConfig[] = "org.deepin.dde.treeland.user";
 constexpr char EffectWindowDragTranslucencyKey[] = "effectWindowDragTranslucency";
 constexpr char EffectWindowWobbleKey[] = "effectWindowWobble";
 constexpr char EffectWindowCloseShatterKey[] = "effectWindowCloseShatter";
+constexpr char EffectWindowStackedAvoidanceKey[] = "effectWindowStackedAvoidance";
+constexpr char EffectWindowCollisionPushKey[] = "effectWindowCollisionPush";
+constexpr char EffectWindowSlideFrontKey[] = "effectWindowSlideFront";
+constexpr char EffectWindowSlideBackKey[] = "effectWindowSlideBack";
 
 QString globalThemeBaseId(QString themeId)
 {
@@ -115,6 +115,7 @@ void TreeLandWorker::initTreelandEffectConfig()
         m_treelandUserConfig->value(EffectWindowWobbleKey, true).toBool());
     m_model->setIsCloseShatter(
         m_treelandUserConfig->value(EffectWindowCloseShatterKey, true).toBool());
+    readWindowAvoidanceConfig();
 
     connect(m_treelandUserConfig, &Dtk::Core::DConfig::valueChanged, this,
             [this](const QString &key) {
@@ -127,8 +128,52 @@ void TreeLandWorker::initTreelandEffectConfig()
                 } else if (key == QLatin1String(EffectWindowCloseShatterKey)) {
                     m_model->setIsCloseShatter(
                         m_treelandUserConfig->value(key, true).toBool());
+                } else if (key == QLatin1String(EffectWindowStackedAvoidanceKey)
+                           || key == QLatin1String(EffectWindowCollisionPushKey)
+                           || key == QLatin1String(EffectWindowSlideFrontKey)
+                           || key == QLatin1String(EffectWindowSlideBackKey)) {
+                    readWindowAvoidanceConfig();
                 }
             });
+}
+
+void TreeLandWorker::readWindowAvoidanceConfig()
+{
+    if (!m_treelandUserConfig || !m_treelandUserConfig->isValid())
+        return;
+    bool stacked = m_treelandUserConfig->value(EffectWindowStackedAvoidanceKey, true).toBool();
+    bool push = m_treelandUserConfig->value(EffectWindowCollisionPushKey, false).toBool();
+    bool front = m_treelandUserConfig->value(EffectWindowSlideFrontKey, false).toBool();
+    bool back = m_treelandUserConfig->value(EffectWindowSlideBackKey, false).toBool();
+    if (front && back)
+        front = false;
+    if (front || back) {
+        stacked = false;
+        push = false;
+    }
+    // Stacked-window avoidance depends on collision push.
+    if (stacked && !push) {
+        push = true;
+        writeWindowAvoidanceConfig(stacked, push, front, back);
+    }
+    m_model->setIsWindowStackedAvoidance(stacked);
+    m_model->setIsWindowCollisionPush(push);
+    m_model->setIsWindowSlideFront(front);
+    m_model->setIsWindowSlideBack(back);
+}
+
+void TreeLandWorker::writeWindowAvoidanceConfig(bool stackedAvoidance, bool collisionPush,
+                                                bool slideFront, bool slideBack)
+{
+    if (!m_treelandUserConfig || !m_treelandUserConfig->isValid())
+        return;
+    // Emit all keys atomically; the UI/model is updated by the caller and
+    // readWindowAvoidanceConfig() only runs for external changes.
+    QSignalBlocker blocker(m_treelandUserConfig);
+    m_treelandUserConfig->setValue(EffectWindowStackedAvoidanceKey, stackedAvoidance);
+    m_treelandUserConfig->setValue(EffectWindowCollisionPushKey, collisionPush);
+    m_treelandUserConfig->setValue(EffectWindowSlideFrontKey, slideFront);
+    m_treelandUserConfig->setValue(EffectWindowSlideBackKey, slideBack);
 }
 
 void TreeLandWorker::setMovedWindowOpacity(bool value)
@@ -159,6 +204,109 @@ void TreeLandWorker::setCloseShatter(bool value)
     if (m_treelandUserConfig && m_treelandUserConfig->isValid())
         m_treelandUserConfig->setValue(EffectWindowCloseShatterKey, value);
     m_model->setIsCloseShatter(value);
+}
+
+void TreeLandWorker::setWindowAvoidance(bool value)
+{
+    // QML rebinds the master switch when a child switch changes; ignore that
+    // echo so enabling one child never forces its sibling on.
+    if (value == m_model->getIsWindowAvoidance())
+        return;
+    bool stacked = m_model->getIsWindowStackedAvoidance();
+    bool push = m_model->getIsWindowCollisionPush();
+    bool front = m_model->getIsWindowSlideFront();
+    bool back = m_model->getIsWindowSlideBack();
+    if (value) {
+        stacked = true;
+        push = true;
+        front = false;
+        back = false;
+    } else {
+        stacked = false;
+        push = false;
+    }
+    writeWindowAvoidanceConfig(stacked, push, front, back);
+    m_model->setIsWindowStackedAvoidance(stacked);
+    m_model->setIsWindowCollisionPush(push);
+    m_model->setIsWindowSlideFront(front);
+    m_model->setIsWindowSlideBack(back);
+}
+
+void TreeLandWorker::setWindowStackedAvoidance(bool value)
+{
+    if (m_model->getIsWindowStackedAvoidance() == value)
+        return;
+    bool push = m_model->getIsWindowCollisionPush();
+    bool front = m_model->getIsWindowSlideFront();
+    bool back = m_model->getIsWindowSlideBack();
+    if (value) {
+        push = true;
+        front = false;
+        back = false;
+    }
+    writeWindowAvoidanceConfig(value, push, front, back);
+    m_model->setIsWindowStackedAvoidance(value);
+    m_model->setIsWindowCollisionPush(push);
+    m_model->setIsWindowSlideFront(front);
+    m_model->setIsWindowSlideBack(back);
+}
+
+void TreeLandWorker::setWindowCollisionPush(bool value)
+{
+    if (m_model->getIsWindowCollisionPush() == value)
+        return;
+    bool stacked = m_model->getIsWindowStackedAvoidance();
+    bool front = m_model->getIsWindowSlideFront();
+    bool back = m_model->getIsWindowSlideBack();
+    if (value) {
+        front = false;
+        back = false;
+    } else {
+        stacked = false;
+    }
+    writeWindowAvoidanceConfig(stacked, value, front, back);
+    m_model->setIsWindowStackedAvoidance(stacked);
+    m_model->setIsWindowCollisionPush(value);
+    m_model->setIsWindowSlideFront(front);
+    m_model->setIsWindowSlideBack(back);
+}
+
+void TreeLandWorker::setWindowSlideFront(bool value)
+{
+    if (m_model->getIsWindowSlideFront() == value)
+        return;
+    bool stacked = m_model->getIsWindowStackedAvoidance();
+    bool push = m_model->getIsWindowCollisionPush();
+    bool back = m_model->getIsWindowSlideBack();
+    if (value) {
+        stacked = false;
+        push = false;
+        back = false;
+    }
+    writeWindowAvoidanceConfig(stacked, push, value, back);
+    m_model->setIsWindowStackedAvoidance(stacked);
+    m_model->setIsWindowCollisionPush(push);
+    m_model->setIsWindowSlideFront(value);
+    m_model->setIsWindowSlideBack(back);
+}
+
+void TreeLandWorker::setWindowSlideBack(bool value)
+{
+    if (m_model->getIsWindowSlideBack() == value)
+        return;
+    bool stacked = m_model->getIsWindowStackedAvoidance();
+    bool push = m_model->getIsWindowCollisionPush();
+    bool front = m_model->getIsWindowSlideFront();
+    if (value) {
+        stacked = false;
+        push = false;
+        front = false;
+    }
+    writeWindowAvoidanceConfig(stacked, push, front, value);
+    m_model->setIsWindowStackedAvoidance(stacked);
+    m_model->setIsWindowCollisionPush(push);
+    m_model->setIsWindowSlideFront(front);
+    m_model->setIsWindowSlideBack(value);
 }
 
 void TreeLandWorker::setDesktopWallpaperCustomized(bool customized)
@@ -744,113 +892,25 @@ void TreeLandWorker::active()
 TreelandAppearanceManager::TreelandAppearanceManager(QObject *parent)
     : QWaylandClientExtensionTemplate<TreelandAppearanceManager>(1)
 {
-    QtWaylandClient::QWaylandIntegration *waylandIntegration = static_cast<QtWaylandClient::QWaylandIntegration *>(QGuiApplicationPrivate::platformIntegration());
-    if (!waylandIntegration) {
-        qWarning() << "waylandIntegration is nullptr!!!";
-        return;
-    }
-    m_waylandDisplay = waylandIntegration->display();
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!!!";
-        return;
-    }
-
-    addListener();
     setParent(parent);
 }
 
 TreelandAppearanceManager::~TreelandAppearanceManager()
 {
-    removeListener();
     if (isInitialized())
         QtWayland::treeland_appearance_manager_v1::destroy();
-}
-
-void TreelandAppearanceManager::addListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip addListener";
-        return;
-    }
-    m_waylandDisplay->addRegistryListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearanceManager::removeListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip removeListener";
-        return;
-    }
-    m_waylandDisplay->removeListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearanceManager::handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version)
-{
-    if (interface == treeland_appearance_manager_v1_interface.name) {
-        TreelandAppearanceManager *integration = static_cast<TreelandAppearanceManager *>(data);
-        if (!integration) {
-            qWarning() << "integration is nullptr!!!";
-            return;
-        }
-
-        integration->init(registry, id, version);
-    }
 }
 
 TreelandAppearance::TreelandAppearance(PersonalizationModel *model)
     : QWaylandClientExtensionTemplate<TreelandAppearance>(1)
     , m_model(model)
 {
-    QtWaylandClient::QWaylandIntegration *waylandIntegration = static_cast<QtWaylandClient::QWaylandIntegration *>(QGuiApplicationPrivate::platformIntegration());
-    if (!waylandIntegration) {
-        qWarning() << "waylandIntegration is nullptr!!!";
-        return;
-    }
-    m_waylandDisplay = waylandIntegration->display();
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!!!";
-        return;
-    }
-
-    addListener();
 }
 
 TreelandAppearance::~TreelandAppearance()
 {
-    removeListener();
     if (isInitialized())
         QtWayland::treeland_appearance_v1::destroy();
-}
-
-void TreelandAppearance::addListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip addListener";
-        return;
-    }
-    m_waylandDisplay->addRegistryListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearance::removeListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip removeListener";
-        return;
-    }
-    m_waylandDisplay->removeListener(&handleListenerGlobal, this);
-}
-
-void TreelandAppearance::handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version)
-{
-    if (interface == treeland_appearance_v1_interface.name) {
-        TreelandAppearance *integration = static_cast<TreelandAppearance *>(data);
-        if (!integration) {
-            qWarning() << "integration is nullptr!!!";
-            return;
-        }
-
-        integration->init(registry, id, version);
-    }
 }
 
 void TreelandAppearance::treeland_appearance_v1_cursor_theme(const QString &)
@@ -904,57 +964,13 @@ void TreelandAppearance::treeland_appearance_v1_corner_radius(uint32_t radius)
 WallpaperManager::WallpaperManager(QObject *parent)
     : QWaylandClientExtensionTemplate<WallpaperManager>(1)
 {
-    QtWaylandClient::QWaylandIntegration *waylandIntegration = static_cast<QtWaylandClient::QWaylandIntegration *>(QGuiApplicationPrivate::platformIntegration());
-    if (!waylandIntegration) {
-        qWarning() << "waylandIntegration is nullptr!!!";
-        return;
-    }
-    m_waylandDisplay = waylandIntegration->display();
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!!!";
-        return;
-    }
-
-    addListener();
     setParent(parent);
 }
 
 WallpaperManager::~WallpaperManager()
 {
-    removeListener();
     if (isInitialized())
         QtWayland::treeland_wallpaper_manager_v1::destroy();
-}
-
-void WallpaperManager::addListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip addListener";
-        return;
-    }
-    m_waylandDisplay->addRegistryListener(&handleListenerGlobal, this);
-}
-
-void WallpaperManager::removeListener()
-{
-    if (!m_waylandDisplay) {
-        qWarning() << "waylandDisplay is nullptr!, skip removeListener";
-        return;
-    }
-    m_waylandDisplay->removeListener(&handleListenerGlobal, this);
-}
-
-void WallpaperManager::handleListenerGlobal(void *data, wl_registry *registry, uint32_t id, const QString &interface, uint32_t version)
-{
-    if (interface == treeland_wallpaper_manager_v1_interface.name) {
-        WallpaperManager *manager = static_cast<WallpaperManager *>(data);
-        if (!manager) {
-            qWarning() << "WallpaperManager is nullptr!!!";
-            return;
-        }
-
-        manager->init(registry, id, version);
-    }
 }
 
 WallpaperContext::WallpaperContext(struct ::treeland_wallpaper_v1 *context)

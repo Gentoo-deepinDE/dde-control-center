@@ -2377,8 +2377,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Automatische ruisonderdrukking</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2400,6 +2400,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Invoerapparaat</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3539,11 +3544,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4154,6 +4159,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation type="unfinished"/>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation type="unfinished"/>
     </message>
@@ -4166,6 +4179,54 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>Tegelachtig ontwijken</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>Tegelachtig ontwijken</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>Verplaats overlappende vensters automatisch opzij. Dit is geen venstertegelindeling: het wijzigt de tegel- of maximalisatiestatus niet en slaat geen indeling op</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>Ontwijken van gestapelde vensters</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>Bij wisselen naar een bedekt venster schuif je de vensters die het bedekten opzij en laat ze daar; het voorgrondvenster blijft staan</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>Botsingsduwen</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>Duw andere vensters opzij bij verplaatsen of vergroten/verkleinen van een venster</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>Schuifeffecten</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>Vooruit schuiven</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>Wanneer een bedekt venster naar voren wordt gehaald, schuift dat venster zelf naar de dichtstbijzijnde vrije plek; de bedekkende vensters blijven staan</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>Achteruit schuiven</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>Wanneer een bedekt venster naar voren wordt gehaald, schuiven de bedekkende vensters naar de dichtstbijzijnde zijde en blijven daar; het naar voren gehaalde venster blijft staan</translation>
     </message>
 </context>
 <context>

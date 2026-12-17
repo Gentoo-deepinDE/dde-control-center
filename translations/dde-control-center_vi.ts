@@ -2381,8 +2381,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Giảm tiếng ồn tự động</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2404,6 +2404,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3543,11 +3548,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4158,6 +4163,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Chỉ phù hợp cho thanh tiêu đề cửa sổ của ứng dụng được vẽ bởi quản lý cửa sổ.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Rất nhỏ</translation>
     </message>
@@ -4170,6 +4183,54 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>Tránh kiểu xếp gạch</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>Tránh kiểu xếp gạch</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>Tự động dời các cửa sổ chồng lấp sang một bên. Đây không phải xếp gạch cửa sổ: không thay đổi trạng thái xếp gạch hay phóng to và không lưu bố cục</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>Tránh cửa sổ chồng chất</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>Khi chuyển sang cửa sổ bị che, trượt các cửa sổ đang che nó sang bên và giữ chúng ở đó; cửa sổ tiền cảnh đứng yên</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>Đẩy khi va chạm</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>Đẩy các cửa sổ khác khi di chuyển hoặc thay đổi kích thước cửa sổ</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>Hiệu ứng trượt</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>Trượt ra trước</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>Khi một cửa sổ bị che được đưa lên trước, chính cửa sổ đó trượt đến vị trí trống gần nhất; các cửa sổ đang che đứng yên</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>Trượt ra sau</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>Khi một cửa sổ bị che được đưa lên trước, các cửa sổ đang che trượt sang bên gần nhất và ở lại đó; cửa sổ được nâng lên đứng yên</translation>
     </message>
 </context>
 <context>

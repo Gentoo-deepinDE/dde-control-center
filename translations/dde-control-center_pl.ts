@@ -2198,7 +2198,7 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     </message>
     <message>
         <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
-        <translation type="unfinished"/>
+        <translation>Zmniejsz zużycie energii urządzeń USB, PCIe i magazynów pamięci SATA w stanie bezczynności podczas pracy na baterii. Może to wpłynąć na ich szybkość reakcji lub stabilność.</translation>
     </message>
 </context>
 <context>
@@ -2390,8 +2390,8 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Automatyczne tłumienie hałasu</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2413,6 +2413,11 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
         <source>Input Device</source>
         <translation>Urządzenie wejściowe</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Inteligentna redukcja szumów</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3552,11 +3557,11 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się włączyć inteligentnej redukcji szumów. Spróbuj ponownie później.</translation>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się wyłączyć inteligentnej redukcji szumów. Spróbuj ponownie później.</translation>
     </message>
 </context>
 <context>
@@ -4167,6 +4172,14 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
         <translation>Tylko dla aplikacji, których pasek tytułu jest rysowany przez menedżera okien.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation>Pokaż menu aplikacji na pasku tytułowym</translation>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation>Tylko dla aplikacji, których pasek tytułu jest rysowany przez menedżera okien. Uruchom ponownie aplikację, aby zastosować zmiany.</translation>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Bardzo mała</translation>
     </message>
@@ -4179,6 +4192,54 @@ Zaloguj się do %1 ID, aby uzyskać dodatkowe funkcje Przeglądarki, sklepu App 
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation>Średnia</translation>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>Unikanie przypominające kafelkowanie</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>Unikanie przypominające kafelkowanie</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>Automatycznie odsuwa nakładające się okna. To nie jest kafelkowanie okien: nie zmienia stanu kafelkowania ani maksymalizacji i nie zapisuje układu</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>Unikanie ułożonych okien</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>Przy przełączaniu na zasłonięte okno odsuń zasłaniające je okna i zostaw je tam; okno na pierwszym planie pozostaje na miejscu</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>Odpychanie przy kolizji</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>Odpychaj inne okna przy przenoszeniu lub zmienianiu rozmiaru okna</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>Efekty przesuwania</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>Przesuwanie do przodu</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>Gdy zasłonięte okno jest wysuwane na pierwszy plan, samo przesuwa się na najbliższe wolne miejsce; zasłaniające okna pozostają na miejscu</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>Przesuwanie do tyłu</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>Gdy zasłonięte okno jest wysuwane na pierwszy plan, zasłaniające okna przesuwają się na najbliższą stronę i tam zostają; wysunięte okno pozostaje na miejscu</translation>
     </message>
 </context>
 <context>

@@ -2374,8 +2374,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Automatikus hangerős elhárítás</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2397,6 +2397,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Bemeneti eszköz</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3560,11 +3565,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4175,6 +4180,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Csak azokhoz az alkalmazás ablakcímzónak megfelel, amelyeket a ablakkezelő rajzol.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Rendkívül kicsi</translation>
     </message>
@@ -4187,6 +4200,54 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>Csempézéshez hasonló elkerülés</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>Csempézéshez hasonló elkerülés</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>Automatikusan oldalra tolja az átfedő ablakokat. Ez nem ablakcsempézés: nem változtatja a csempézés vagy maximalizálás állapotát, és nem ment elrendezést</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>Egymásra rakott ablakok elkerülése</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>Fedett ablakra váltáskor tolja oldalra az azt fedő ablakokat, és hagyja ott őket; az előtérben lévő ablak mozdulatlan marad</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>Lökés ütközéskor</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>Más ablakok eltolása ablak mozgatásakor vagy átméretezésekor</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>Csúszási effektek</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>Csúszás előre</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>Fedett ablak előtérbe hozásakor maga az ablak csúszik a legközelebbi szabad helyre; a fedő ablakok mozdulatlanok maradnak</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>Csúszás hátra</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>Fedett ablak előtérbe hozásakor a fedő ablakok a legközelebbi oldalra csúsznak és ott maradnak; a felemelt ablak mozdulatlan marad</translation>
     </message>
 </context>
 <context>

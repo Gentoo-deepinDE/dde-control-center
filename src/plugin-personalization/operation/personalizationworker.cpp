@@ -403,6 +403,11 @@ void PersonalizationWorker::setTitleBarHeight(int)
 
 }
 
+void PersonalizationWorker::setGlobalMenu(bool)
+{
+
+}
+
 void PersonalizationWorker::setDiabledCompactToTitleHeight()
 {
     if (m_personalizationConfig->value(TITLE_BAR_HEIGHT_SUPPORT_COMPACT_DISPLAY).toBool()) {
@@ -505,6 +510,31 @@ void PersonalizationWorker::setWobblyWindows(bool)
 }
 
 void PersonalizationWorker::setCloseShatter(bool)
+{
+
+}
+
+void PersonalizationWorker::setWindowAvoidance(bool)
+{
+
+}
+
+void PersonalizationWorker::setWindowStackedAvoidance(bool)
+{
+
+}
+
+void PersonalizationWorker::setWindowCollisionPush(bool)
+{
+
+}
+
+void PersonalizationWorker::setWindowSlideFront(bool)
+{
+
+}
+
+void PersonalizationWorker::setWindowSlideBack(bool)
 {
 
 }

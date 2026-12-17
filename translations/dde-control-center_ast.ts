@@ -525,28 +525,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
 </context>
 <context>
-    <name>BluetoothAdapterItem</name>
-    <message>
-        <source>My Devices</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>BluetoothApplet</name>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Disable [Airplane Mode](#) first if you want to connect to a Bluetooth</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>BluetoothCtl</name>
     <message>
         <source>Edit</source>
@@ -578,56 +556,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     <message>
         <source>Not connected</source>
         <translation>Nun se coneutó</translation>
-    </message>
-</context>
-<context>
-    <name>BluetoothItem</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Bluetooth settings</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>%1 connected</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Connected %1</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Connecting...</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Turned off</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>BluetoothPlugin</name>
-    <message>
-        <source>Bluetooth</source>
-        <translation>Bluetooth</translation>
     </message>
 </context>
 <context>
@@ -714,31 +642,6 @@ UnionTech Software Technology Co., Ltd. is committed to research and improve the
     </message>
     <message>
         <source>Adjust the size of the logo animation on the system startup interface</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>BrightnessApplet</name>
-    <message>
-        <source>Brightness</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>BrightnessItem</name>
-    <message>
-        <source>Display settings</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>BrightnessPlugin</name>
-    <message>
-        <source>Brightness</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -1800,13 +1703,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>DeviceControlWidget</name>
-    <message>
-        <source>Other Devices</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>DisclaimerControl</name>
     <message>
         <source>Disclaimer</source>
@@ -2161,100 +2057,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>EyeComfortModeItem</name>
-    <message>
-        <source>Eye Comfort</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Eye comfort</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>On</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Disable eye comfort</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Enable eye comfort</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Display Settings</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Eye comfort enabled</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Eye comfort disabled</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Theme: Light</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Theme: Dark</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Theme: Auto</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Visual effect</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>EyeComfortmodeApplet</name>
-    <message>
-        <source>Light</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>FileAndFolder</name>
     <message>
         <source>Allow below apps to access these files and folders:</source>
@@ -2379,7 +2181,7 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Reduce the power consumption of idle USB, PCIe and SATA storage devices when using battery to extend battery life. May affect device response speed or stability.</source>
+        <source>Reduce power consumption of some idle USB, PCIe, and SATA storage devices when running on battery to extend battery life. May affect device responsiveness or stability.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -2572,8 +2374,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2595,17 +2397,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation type="unfinished"/>
     </message>
-</context>
-<context>
-    <name>MonitorItemWidget</name>
     <message>
-        <source>Connecting</source>
+        <source>Intelligent Noise Reduction</source>
         <translation type="unfinished"/>
     </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="unfinished"/>
-    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3009,13 +2805,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Select which icons appear in the Dock</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>PluginItemWidget</name>
-    <message>
-        <source>Disconnect</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -3645,21 +3434,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundApplet</name>
-    <message>
-        <source>Volume</source>
-        <translation>Volume</translation>
-    </message>
-    <message>
-        <source>Output</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
     <name>SoundDevicemanagesPage</name>
     <message>
         <source>Output Devices</source>
@@ -3764,32 +3538,13 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
 </context>
 <context>
-    <name>SoundPlugin</name>
+    <name>SoundWorker</name>
     <message>
-        <source>Sound</source>
-        <translation>Soníu</translation>
-    </message>
-</context>
-<context>
-    <name>SoundView</name>
-    <message>
-        <source>Unmute</source>
+        <source>Failed to enable intelligent noise reduction. Try again later.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Mute</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Sound settings</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>No output devices</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Volume %1</source>
+        <source>Failed to disable intelligent noise reduction. Try again later.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -4401,6 +4156,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation type="unfinished"/>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation type="unfinished"/>
     </message>
@@ -4413,6 +4176,54 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>Tiling-like Avoidance</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>Tiling-like avoidance</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>Stacked window avoidance</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>Collision push</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>Push other windows aside when moving or resizing a window</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>Slide Effects</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>Slide front</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>Slide back</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</translation>
     </message>
 </context>
 <context>
@@ -4701,98 +4512,6 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>None</source>
         <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::StatePanel</name>
-    <message>
-        <source>No available casting wireless monitors found</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Disconnect</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Successfully cast the screen to %1</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>The wireless card doesn&apos;t support this feature, and cannot cast the screen to a wireless monitor</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>You need to enable wireless network to cast the screen to a wireless monitor</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingApplet</name>
-    <message>
-        <source>Wireless Casting</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Multiple Display options</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Duplicate</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Extend</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Only on %1</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingItem</name>
-    <message>
-        <source>Multiple services started</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Connecting</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Multiple Displays</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>Display settings</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-<context>
-    <name>dde::wirelesscasting::WirelessCastingPlugin</name>
-    <message>
-        <source>Multiple Displays</source>
-        <translation type="unfinished"/>
-    </message>
-</context>
-
-<context>
-    <name>SoundWorker</name>
-    <message>
-        <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

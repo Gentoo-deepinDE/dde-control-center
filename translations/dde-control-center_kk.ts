@@ -2375,8 +2375,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Автоматтық шумды түштіру</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2398,6 +2398,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3537,11 +3542,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4152,6 +4157,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Негизинен оюн жөнүндө окнадын ат барындашатын оюн менеджери менен сүрөттөлгөн.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Жөнөкөй</translation>
     </message>
@@ -4164,6 +4177,54 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>Tiling-like Avoidance</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>Tiling-like avoidance</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>Stacked window avoidance</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>Collision push</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>Push other windows aside when moving or resizing a window</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>Slide Effects</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>Slide front</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>Slide back</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</translation>
     </message>
 </context>
 <context>

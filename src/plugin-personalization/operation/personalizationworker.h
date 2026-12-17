@@ -67,9 +67,15 @@ public Q_SLOTS:
     virtual void setMovedWindowOpacity(bool value);
     virtual void setWobblyWindows(bool value);
     virtual void setCloseShatter(bool value);
+    virtual void setWindowAvoidance(bool value);
+    virtual void setWindowStackedAvoidance(bool value);
+    virtual void setWindowCollisionPush(bool value);
+    virtual void setWindowSlideFront(bool value);
+    virtual void setWindowSlideBack(bool value);
     virtual void setActiveColor(const QString &hexColor);
     virtual void setWindowRadius(int radius);
     virtual void setTitleBarHeight(int value);
+    virtual void setGlobalMenu(bool value);
     virtual void setGlobalTheme(const QString &themeId);
     virtual void setAppearanceTheme(const QString &id, bool keepAuto = false);
     virtual void setIconTheme(const QString &id);

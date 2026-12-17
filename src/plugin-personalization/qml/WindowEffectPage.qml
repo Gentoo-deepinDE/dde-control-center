@@ -191,7 +191,7 @@ DccObject {
             visible: dccData.model.windowEffectType <= InterfaceEffectListview.WindowEffectType.Best 
                     && dccData.platformName() !== "wayland"
                     && (supportEffects.indexOf("kwin4_effect_scale") !== -1 || supportEffects.indexOf("magiclamp") !== -1)
-            weight: 5
+            weight: 7
             pageType: DccObject.Editor
             page: CustomComboBox {
                 accessibleId: "PersonalizationMinimizeEffectBox"
@@ -206,6 +206,136 @@ DccObject {
                 ]
                 onCurrentIndexChanged: {
                     dccData.worker.setMiniEffect(currentIndex)
+                }
+            }
+        }
+    }
+
+    DccTitleObject {
+        name: "quasiTilingTitle"
+        parentName: "personalization/windowEffect"
+        displayName: qsTr("Tiling-like Avoidance")
+        visible: dccData.platformName() === "wayland" || dccData.platformName() === "xcb"
+        weight: 340
+    }
+
+    DccObject {
+        name: "quasiTilingGroup"
+        parentName: "personalization/windowEffect"
+        weight: 350
+        pageType: DccObject.Item
+        visible: dccData.platformName() === "wayland" || dccData.platformName() === "xcb"
+        page: DccGroupView {}
+
+        DccObject {
+            accessibleId: "PersonalizationQuasiTilingAvoidance"
+            name: "quasiTiling"
+            parentName: "personalization/windowEffect/quasiTilingGroup"
+            displayName: qsTr("Tiling-like avoidance")
+            description: qsTr("Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout")
+            weight: 1
+            pageType: DccObject.Menu
+            page: DccGroupView {}
+
+            DccObject {
+                accessibleId: "PersonalizationQuasiTilingMaster"
+                name: "quasiTilingMaster"
+                parentName: "personalization/windowEffect/quasiTilingGroup/quasiTiling"
+                displayName: qsTr("Tiling-like Avoidance")
+                description: qsTr("Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout")
+                weight: 1
+                pageType: DccObject.Editor
+                page: D.Switch {
+                    Accessible.id: "WindowEffectPage_TilingLikeAvoidanceSwitch"
+                    checked: dccData.model.isWindowAvoidance
+                    onCheckedChanged: {
+                        dccData.worker.setWindowAvoidance(checked)
+                    }
+                }
+            }
+
+            DccObject {
+                accessibleId: "PersonalizationStackedAvoidance"
+                name: "stackedAvoidance"
+                parentName: "personalization/windowEffect/quasiTilingGroup/quasiTiling"
+                displayName: qsTr("Stacked window avoidance")
+                description: qsTr("When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still")
+                weight: 3
+                pageType: DccObject.Editor
+                page: D.Switch {
+                    Accessible.id: "WindowEffectPage_StackedAvoidanceSwitch"
+                    checked: dccData.model.isWindowStackedAvoidance
+                    onCheckedChanged: {
+                        dccData.worker.setWindowStackedAvoidance(checked)
+                    }
+                }
+            }
+
+            DccObject {
+                accessibleId: "PersonalizationCollisionPush"
+                name: "collisionPush"
+                parentName: "personalization/windowEffect/quasiTilingGroup/quasiTiling"
+                displayName: qsTr("Collision push")
+                description: qsTr("Push other windows aside when moving or resizing a window")
+                weight: 2
+                pageType: DccObject.Editor
+                page: D.Switch {
+                    Accessible.id: "WindowEffectPage_CollisionPushSwitch"
+                    checked: dccData.model.isWindowCollisionPush
+                    onCheckedChanged: {
+                        dccData.worker.setWindowCollisionPush(checked)
+                    }
+                }
+            }
+        }
+    }
+
+    DccTitleObject {
+        name: "slideEffectsTitle"
+        parentName: "personalization/windowEffect"
+        displayName: qsTr("Slide Effects")
+        visible: dccData.platformName() === "wayland" || dccData.platformName() === "xcb"
+        weight: 460
+    }
+
+    DccObject {
+        name: "slideEffectsGroup"
+        parentName: "personalization/windowEffect"
+        weight: 470
+        pageType: DccObject.Item
+        visible: dccData.platformName() === "wayland" || dccData.platformName() === "xcb"
+        page: DccGroupView {}
+
+        DccObject {
+            accessibleId: "PersonalizationSlideFront"
+            name: "slideFront"
+            parentName: "personalization/windowEffect/slideEffectsGroup"
+            displayName: qsTr("Slide front")
+            description: qsTr("When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still")
+            weight: 1
+            pageType: DccObject.Editor
+            page: D.Switch {
+                Accessible.id: "WindowEffectPage_SlideFrontSwitch"
+                checked: dccData.model.isWindowSlideFront
+                onCheckedChanged: {
+                    dccData.worker.setWindowSlideFront(checked)
+                }
+            }
+        }
+
+        DccObject {
+            accessibleId: "PersonalizationSlideBack"
+            name: "slideBack"
+            parentName: "personalization/windowEffect/slideEffectsGroup"
+            displayName: qsTr("Slide back")
+            description: qsTr("When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still")
+            weight: 2
+            pageType: DccObject.Editor
+            page: D.Switch {
+                Accessible.id: "WindowEffectPage_SlideBackSwitch"
+                checked: dccData.model.isWindowSlideBack
+                onCheckedChanged: {
+                    dccData.worker.setWindowSlideBack(checked)
                 }
             }
         }
@@ -264,53 +394,82 @@ DccObject {
     }
 
     DccObject {
-        accessibleId: "PersonalizationTitleBarHeight"
-        name: "titleBarHeight"
+        name: "titleBarGroup"
         parentName: "personalization/windowEffect"
-        displayName: qsTr("Title Bar Height")
-        description: qsTr("Only suitable for application window title bars drawn by the window manager.")
         weight: 700
-        backgroundType: DccObject.Normal
-        pageType: DccObject.Editor
-        page: D.ComboBox {
-            Accessible.id: "WindowEffectPage_ComboBox"
-            flat: true
-            currentIndex: indexOfValue(dccData.model.titleBarHeight)
-            model: [
-                {
-                    text: qsTr("Extremely small"),
-                    value: 24
-                },
-                {
-                    text: qsTr("Small"),
-                    value: 32
-                },
-                {
-                    text: qsTr("Medium", "describe height of window title bar"),
-                    value: 40
-                },
-                {
-                    text: qsTr("Large"),
-                    value: 50
+        pageType: DccObject.Item
+        page: DccGroupView {}
+
+        DccObject {
+            accessibleId: "PersonalizationTitleBarHeight"
+            name: "titleBarHeight"
+            parentName: "personalization/windowEffect/titleBarGroup"
+            displayName: qsTr("Title Bar Height")
+            description: qsTr("Only suitable for application window title bars drawn by the window manager.")
+            weight: 1
+            backgroundType: DccObject.Normal
+            pageType: DccObject.Editor
+            page: D.ComboBox {
+                Accessible.id: "WindowEffectPage_ComboBox"
+                flat: true
+                currentIndex: indexOfValue(dccData.model.titleBarHeight)
+                model: [
+                    {
+                        text: qsTr("Extremely small"),
+                        value: 24
+                    },
+                    {
+                        text: qsTr("Small"),
+                        value: 32
+                    },
+                    {
+                        text: qsTr("Medium", "describe height of window title bar"),
+                        value: 40
+                    },
+                    {
+                        text: qsTr("Large"),
+                        value: 50
+                    }
+                ]
+
+                textRole: "text"
+                valueRole: "value"
+
+                onCurrentIndexChanged: {
+                    var selectedValue = model[currentIndex][valueRole]
+                    dccData.worker.setDiabledCompactToTitleHeight()
+                    dccData.worker.setTitleBarHeight(selectedValue)
                 }
-            ]
 
-            textRole: "text"
-            valueRole: "value"
-
-            onCurrentIndexChanged: {
-                var selectedValue = model[currentIndex][valueRole]
-                dccData.worker.setDiabledCompactToTitleHeight()
-                dccData.worker.setTitleBarHeight(selectedValue)
+                function indexOfValue(value) {
+                    for (var i = 0; i < model.length; i++) {
+                        if (model[i][valueRole] === value) {
+                            return i
+                        }
+                    }
+                    return -1
+                }
             }
+        }
 
-            function indexOfValue(value) {
-                for (var i = 0; i < model.length; i++) {
-                    if (model[i][valueRole] === value) {
-                        return i
+        DccObject {
+            accessibleId: "PersonalizationGlobalMenu"
+            name: "globalMenu"
+            parentName: "personalization/windowEffect/titleBarGroup"
+            displayName: qsTr("Show application menu in the title bar")
+            description: qsTr("Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.")
+            visible: dccData.model.globalMenuSupported
+            weight: 2
+            backgroundType: DccObject.Normal
+            pageType: DccObject.Editor
+            page: D.Switch {
+                Accessible.id: "WindowEffectPage_GlobalMenuSwitch"
+                checked: dccData.model.globalMenu
+                onCheckedChanged: {
+                    if (checked !== dccData.model.globalMenu) {
+                        dccData.worker.setGlobalMenu(checked)
                     }
                 }
-                return -1
             }
         }
     }

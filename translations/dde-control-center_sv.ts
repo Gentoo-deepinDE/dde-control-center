@@ -2378,8 +2378,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Automatisk störsuppression</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2401,6 +2401,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3540,11 +3545,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4155,6 +4160,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Endast lämpligt för programfönsterrubrikar som ritas av fönsterverwaltung.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Överallt små</translation>
     </message>
@@ -4167,6 +4180,54 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>Plattliknande undvikande</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>Plattliknande undvikande</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>Flytta automatiskt överlappande fönster åt sidan. Detta är inte fönsterplattor: det ändrar inte platt- eller maximeringsstatus och sparar ingen layout</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>Undvikande av staplade fönster</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>När du byter till ett täckt fönster skjuter du fönstren som täckte det åt sidan och låter dem stanna där; förgrundsfönstret står still</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>Knuffa vid kollision</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>Knuffa undan andra fönster när du flyttar eller ändrar storlek på ett fönster</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>Glideffekter</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>Glid framåt</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>När ett täckt fönster lyfts fram glider fönstret självt till närmaste lediga plats; de täckande fönstren står still</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>Glid bakåt</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>När ett täckt fönster lyfts fram glider de täckande fönstren åt närmaste sida och stannar där; det lyfta fönstret står still</translation>
     </message>
 </context>
 <context>

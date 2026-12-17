@@ -2378,8 +2378,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>자동 소음 억제</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2401,6 +2401,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3564,11 +3569,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4179,6 +4184,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>창 관리자가 그린 애플리케이션 창의 제목 표시줄에만 적합합니다.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>극히 작은 것</translation>
     </message>
@@ -4191,6 +4204,54 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>타일 유사 회피</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>타일 유사 회피</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>겹치는 창을 자동으로 옆으로 비킵니다. 창 타일링이 아니며 타일링/최대화 상태를 바꾸거나 레이아웃을 저장하지 않습니다</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>겹친 창 회피</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>가려진 창으로 전환하면 그 창을 가리던 창을 옆으로 밀어 두고 그대로 둡니다. 전경 창은 움직이지 않습니다</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>충돌 시 밀어내기</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>창을 이동하거나 크기 조절할 때 다른 창을 밀어냅니다</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>슬라이드 효과</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>앞으로 슬라이드</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>가려진 창이 앞으로 올라오면 그 창 자체가 가장 가까운 빈 위치로 슬라이드합니다. 덮고 있던 창은 움직이지 않습니다</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>뒤로 슬라이드</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>가려진 창이 앞으로 올라오면 덮고 있던 창이 가장 가까운 쪽으로 슬라이드해 그대로 머뭅니다. 올라온 창은 움직이지 않습니다</translation>
     </message>
 </context>
 <context>

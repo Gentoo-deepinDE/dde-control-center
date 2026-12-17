@@ -2392,8 +2392,8 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Supressão automática de ruído</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2415,6 +2415,11 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
         <source>Input Device</source>
         <translation>Dispositivo de entrada</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3554,11 +3559,11 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4169,6 +4174,14 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
         <translation>Apenas adequado para aplicação nas barras de título das janelas desenhadas pelo gestor de janelas.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Extremamente pequeno</translation>
     </message>
@@ -4181,6 +4194,54 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation>Médio</translation>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>Evitamento tipo mosaico</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>Evitamento tipo mosaico</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>Move automaticamente janelas sobrepostas para o lado. Isto não é mosaico de janelas: não altera o estado de mosaico ou maximizado nem guarda a disposição</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>Evitamento de janelas empilhadas</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>Ao mudar para uma janela coberta, desliza para o lado as janelas que a cobriam e deixa-as lá; a janela em primeiro plano não se move</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>Empurrão por colisão</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>Empurra outras janelas ao mover ou redimensionar uma janela</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>Efeitos de deslizamento</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>Deslizar para a frente</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>Ao trazer uma janela coberta para primeiro plano, a própria janela desliza para a posição livre mais próxima; as janelas que a cobriam não se movem</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>Deslizar para trás</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>Ao trazer uma janela coberta para primeiro plano, as janelas que a cobriam deslizam para o lado mais próximo e ficam lá; a janela elevada não se move</translation>
     </message>
 </context>
 <context>

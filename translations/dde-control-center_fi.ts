@@ -2383,8 +2383,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Automaattinen melunvaimennus</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2406,6 +2406,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Sisääntulo</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation>Kohinanpoisto tekoälyllä</translation>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3545,11 +3550,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kohinanpoisto tekoälyllä, käyttöönotto epäonnistui. Yritä myöhemmin uudelleen.</translation>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kohinanpoisto tekoälyllä, sulkeminen epäonnistui. Yritä myöhemmin uudelleen.</translation>
     </message>
 </context>
 <context>
@@ -4160,6 +4165,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>Sopii vain piirtämille sovellusten ikkunoiden otsikkoriville.</translation>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation>Erittäin pieni</translation>
     </message>
@@ -4172,6 +4185,54 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation>Keskitaso</translation>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>Laatoitusta muistuttava väistäminen</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>Laatoitusta muistuttava väistäminen</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>Siirtää päällekkäiset ikkunat automaattisesti sivuun. Tämä ei ole ikkunoiden laatoitusta: se ei muuta laatoitus- tai suurennustilaa eikä tallenna asettelua</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>Pinottujen ikkunoiden väistäminen</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>Kun vaihdetaan peitettyyn ikkunaan, liu'uta sen peittäneet ikkunat sivuun ja jätä ne sinne; etualan ikkuna pysyy paikallaan</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>Törmäystyöntö</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>Työnnä muita ikkunoita, kun siirrät tai muutat ikkunan kokoa</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>Liukuvaikutukset</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>Liuku eteen</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>Kun peitetty ikkuna tuodaan etualalle, ikkuna itse liukuu lähimpään vapaaseen kohtaan; peittävät ikkunat pysyvät paikallaan</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>Liuku taakse</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>Kun peitetty ikkuna tuodaan etualalle, peittävät ikkunat liukuvat lähimmälle sivulle ja jäävät sinne; nostettu ikkuna pysyy paikallaan</translation>
     </message>
 </context>
 <context>

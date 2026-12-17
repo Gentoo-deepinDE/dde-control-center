@@ -16,10 +16,16 @@ public:
 
 public Q_SLOTS:
     void setTitleBarHeight(int value) override;
+    void setGlobalMenu(bool value) override;
     void setWindowEffect(int value) override;
     void setMovedWindowOpacity(bool value) override;
     void setWobblyWindows(bool value) override;
     void setCloseShatter(bool value) override;
+    void setWindowAvoidance(bool value) override;
+    void setWindowStackedAvoidance(bool value) override;
+    void setWindowCollisionPush(bool value) override;
+    void setWindowSlideFront(bool value) override;
+    void setWindowSlideBack(bool value) override;
     void setMiniEffect(int effect) override;
     virtual void setWallpaperForMonitor(const QString &screen, const QString &url, PersonalizationExport::WallpaperSetOption option, PersonalizationExport::WallpaperSetType type = PersonalizationExport::Type_Image) override;
     void setBackgroundForMonitor(const QString &screenName, const QString &url, PersonalizationExport::WallpaperSetType type = PersonalizationExport::Type_Image) override;
@@ -31,9 +37,14 @@ private Q_SLOTS:
 private:
     void onKWinConfigChanged(const QString &key);
     void onTitleHeightChanged();
+    void onGlobalMenuChanged();
     void loadSupportedEffects();
+    void readWindowAvoidanceConfig();
+    void writeWindowAvoidanceConfig(bool stackedAvoidance, bool collisionPush,
+                                    bool slideFront, bool slideBack);
 
 private:
     Dtk::Core::DConfig *m_kwinTitleBarConfig = nullptr;
+    Dtk::Core::DConfig *m_kwinAppMenuConfig = nullptr;
     Dtk::Core::DConfig *m_kwinCompositingConfig = nullptr;
 };

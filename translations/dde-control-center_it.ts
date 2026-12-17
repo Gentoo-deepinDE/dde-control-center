@@ -2374,8 +2374,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
 <context>
     <name>MicrophonePage</name>
     <message>
-        <source>Intelligent Noise Reduction</source>
-        <translation type="unfinished"></translation>
+        <source>Automatic Noise Suppression</source>
+        <translation>Soppressione automatica del rumore</translation>
     </message>
     <message>
         <source>Input Volume</source>
@@ -2397,6 +2397,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Input Device</source>
         <translation>Dispositivo input</translation>
     </message>
+    <message>
+        <source>Intelligent Noise Reduction</source>
+        <translation type="unfinished"/>
+    </message>
+
 </context>
 <context>
     <name>Mouse</name>
@@ -3536,11 +3541,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>SoundWorker</name>
     <message>
         <source>Failed to enable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to disable intelligent noise reduction. Try again later.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -4151,6 +4156,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation type="unfinished"/>
     </message>
     <message>
+        <source>Show application menu in the title bar</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Only suitable for application window title bars drawn by the window manager. Restart the application for changes to take effect.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <source>Extremely small</source>
         <translation type="unfinished"/>
     </message>
@@ -4163,6 +4176,54 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Medium</source>
         <comment>describe height of window title bar</comment>
         <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Tiling-like Avoidance</source>
+        <translation>Evitamento tipo affiancamento</translation>
+    </message>
+    <message>
+        <source>Tiling-like avoidance</source>
+        <translation>Evitamento tipo affiancamento</translation>
+    </message>
+    <message>
+        <source>Automatically move overlapping windows aside. This is not window tiling: it does not change tiling or maximize state or save a layout</source>
+        <translation>Sposta automaticamente le finestre sovrapposte. Non è una disposizione a riquadri: non cambia lo stato di affiancamento o massimizzazione e non salva alcun layout</translation>
+    </message>
+    <message>
+        <source>Stacked window avoidance</source>
+        <translation>Evitamento finestre impilate</translation>
+    </message>
+    <message>
+        <source>When switching to a covered window, slide the windows that were covering it aside and keep them there; the foreground window stays still</source>
+        <translation>Passando a una finestra coperta, fai scorrere di lato le finestre che la coprivano e lasciale lì; la finestra in primo piano resta ferma</translation>
+    </message>
+    <message>
+        <source>Collision push</source>
+        <translation>Spinta per collisione</translation>
+    </message>
+    <message>
+        <source>Push other windows aside when moving or resizing a window</source>
+        <translation>Spingi le altre finestre quando sposti o ridimensioni una finestra</translation>
+    </message>
+    <message>
+        <source>Slide Effects</source>
+        <translation>Effetti di scorrimento</translation>
+    </message>
+    <message>
+        <source>Slide front</source>
+        <translation>Scorrimento in avanti</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide that raised window itself out to the nearest free position; the covering windows stay still</source>
+        <translation>Quando una finestra coperta viene portata in primo piano, è la finestra stessa a scorrere nella posizione libera più vicina; le finestre che la coprivano restano ferme</translation>
+    </message>
+    <message>
+        <source>Slide back</source>
+        <translation>Scorrimento all'indietro</translation>
+    </message>
+    <message>
+        <source>When a covered window is raised, slide the covering windows aside to the nearest side and leave them there; the raised window stays still</source>
+        <translation>Quando una finestra coperta viene portata in primo piano, le finestre che la coprivano scorrono sul lato più vicino e restano lì; la finestra sollevata resta ferma</translation>
     </message>
 </context>
 <context>

@@ -126,6 +126,22 @@ void PersonalizationModel::setTitleBarHeight(int titleBarHeight)
     Q_EMIT titleBarHeightChanged(titleBarHeight);
 }
 
+void PersonalizationModel::setGlobalMenu(bool globalMenu)
+{
+    if (m_globalMenu == globalMenu)
+        return;
+    m_globalMenu = globalMenu;
+    Q_EMIT globalMenuChanged(globalMenu);
+}
+
+void PersonalizationModel::setGlobalMenuSupported(bool supported)
+{
+    if (m_globalMenuSupported == supported)
+        return;
+    m_globalMenuSupported = supported;
+    Q_EMIT globalMenuSupportedChanged(supported);
+}
+
 void PersonalizationModel::setIsMoveWindow(bool value)
 {
     if (m_isMoveWindow != value) {
@@ -147,6 +163,44 @@ void PersonalizationModel::setIsCloseShatter(bool value)
     if (m_isCloseShatter != value) {
         m_isCloseShatter = value;
         Q_EMIT closeShatterChanged(value);
+    }
+}
+
+void PersonalizationModel::setIsWindowStackedAvoidance(bool value)
+{
+    if (m_isWindowStackedAvoidance != value) {
+        const bool wasAvoidance = getIsWindowAvoidance();
+        m_isWindowStackedAvoidance = value;
+        Q_EMIT windowStackedAvoidanceChanged(value);
+        if (wasAvoidance != getIsWindowAvoidance())
+            Q_EMIT windowAvoidanceChanged(getIsWindowAvoidance());
+    }
+}
+
+void PersonalizationModel::setIsWindowCollisionPush(bool value)
+{
+    if (m_isWindowCollisionPush != value) {
+        const bool wasAvoidance = getIsWindowAvoidance();
+        m_isWindowCollisionPush = value;
+        Q_EMIT windowCollisionPushChanged(value);
+        if (wasAvoidance != getIsWindowAvoidance())
+            Q_EMIT windowAvoidanceChanged(getIsWindowAvoidance());
+    }
+}
+
+void PersonalizationModel::setIsWindowSlideFront(bool value)
+{
+    if (m_isWindowSlideFront != value) {
+        m_isWindowSlideFront = value;
+        Q_EMIT windowSlideFrontChanged(value);
+    }
+}
+
+void PersonalizationModel::setIsWindowSlideBack(bool value)
+{
+    if (m_isWindowSlideBack != value) {
+        m_isWindowSlideBack = value;
+        Q_EMIT windowSlideBackChanged(value);
     }
 }
 
