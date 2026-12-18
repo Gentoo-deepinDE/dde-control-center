@@ -36,7 +36,7 @@ public:
     void resizeApplet();
     void setMinHeight(int minHeight);
     void onContainerChanged(int container);
-#ifdef WIRLESS_CASTING_ENABLED
+#ifdef WIRELESS_CASTING_ENABLED
     QWidget *refreshButton() { return m_refresh; };
 #endif
 
