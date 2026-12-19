@@ -1331,7 +1331,62 @@ void DatetimeModel::deleteLang(const QString &lang)
 void DatetimeModel::setCurrentLang(const QString &lang)
 {
     ensureLangModel();
+    if (!m_langModel)
+        return;
+
+    const QString localeCode = m_langModel->langFromText(lang);
+    const QString currentLocaleCode = m_langModel->langFromText(currentLang());
     m_langModel->doSetLang(lang);
+
+    // Changing the display language should also switch the default regional
+    // format (date/time/numeric/currency formats and LC_* variables) to the
+    // matching region.  Otherwise the desktop stays stuck in the previous
+    // language's date/time format even though the session locale changed.
+    if (localeCode.isEmpty() || localeCode == currentLocaleCode)
+        return;
+
+    QString normalizedCode = localeCode;
+    QString modifier;
+    const int at = normalizedCode.indexOf(QLatin1Char('@'));
+    if (at >= 0) {
+        modifier = normalizedCode.mid(at);
+        normalizedCode.truncate(at);
+    }
+    const int dot = normalizedCode.indexOf(QLatin1Char('.'));
+    if (dot >= 0)
+        normalizedCode.truncate(dot);
+
+    const QLocale locale(normalizedCode + modifier);
+    if (locale.language() == QLocale::C && normalizedCode != QLatin1String("C"))
+        return;
+
+    QString langRegion;
+    const QString localeName = locale.name();
+    for (auto it = m_regions.cbegin(); it != m_regions.cend(); ++it) {
+        if (it.value().name() == localeName) {
+            langRegion = it.key();
+            break;
+        }
+    }
+    if (langRegion.isEmpty()) {
+        QString language = locale.languageToString(locale.language());
+        const QString country = locale.territoryToString(locale.territory());
+        if ((locale.territory() == QLocale::HongKong || locale.territory() == QLocale::Taiwan)
+            && locale.language() == QLocale::Chinese)
+            language = QStringLiteral("Traditional Chinese");
+        if (locale.territory() == QLocale::China && locale.language() == QLocale::Chinese)
+            language = QStringLiteral("Simplified Chinese");
+        langRegion = language + QLatin1Char(':') + country;
+    }
+    if (langRegion.split(QLatin1Char(':')).size() < 2)
+        return;
+
+    if (m_work) {
+        const QString country = locale.territoryToString(locale.territory());
+        if (!country.isEmpty())
+            m_work->setConfigValue(country_key, country);
+    }
+    setCurrentLocaleAndLangRegion(localeName, langRegion);
 }
 
 QStringList DatetimeModel::langList()
