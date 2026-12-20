@@ -4843,4 +4843,90 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>强度高</translation>
     </message>
 </context>
+<context>
+    <name>Launcher</name>
+    <message>
+        <source>Launcher</source>
+        <translation>启动器</translation>
+    </message>
+    <message>
+        <source>Start menu layout, scrolling and sorting</source>
+        <translation>启动器布局、滚动与排序</translation>
+    </message>
+</context>
+<context>
+    <name>LauncherMain</name>
+    <message>
+        <source>Fullscreen mode</source>
+        <translation>全屏模式</translation>
+    </message>
+    <message>
+        <source>Appearance and navigation of the fullscreen launcher</source>
+        <translation>全屏启动器的外观与导航</translation>
+    </message>
+    <message>
+        <source>Scroll direction</source>
+        <translation>滚动方向</translation>
+    </message>
+    <message>
+        <source>Choose whether the fullscreen launcher scrolls horizontally or vertically</source>
+        <translation>选择全屏启动器水平滚动还是垂直滚动</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>水平滚动</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>垂直滚动</translation>
+    </message>
+    <message>
+        <source>App sorting</source>
+        <translation>应用排序</translation>
+    </message>
+    <message>
+        <source>Custom arrangement keeps folders and page positions; alphabetical sorts apps and folders by first letter (pinyin and Latin letters)</source>
+        <translation>自定义排列保留文件夹和页面位置；按首字母排序会按拼音或字母顺序排列应用和文件夹</translation>
+    </message>
+    <message>
+        <source>Custom arrangement</source>
+        <translation>自定义排列</translation>
+    </message>
+    <message>
+        <source>Alphabetical</source>
+        <translation>按首字母排序</translation>
+    </message>
+    <message>
+        <source>Window mode</source>
+        <translation>窗口模式</translation>
+    </message>
+    <message>
+        <source>Sorting and grouping of the windowed launcher</source>
+        <translation>窗口启动器的排序与分组</translation>
+    </message>
+    <message>
+        <source>Sorting and grouping of applications in the windowed launcher</source>
+        <translation>窗口启动器中应用的排序与分组</translation>
+    </message>
+    <message>
+        <source>Free sorting</source>
+        <translation>自由排序</translation>
+    </message>
+    <message>
+        <source>Sort by category</source>
+        <translation>按分类</translation>
+    </message>
+    <message>
+        <source>Sort by name</source>
+        <translation>按名称</translation>
+    </message>
+    <message>
+        <source>By category</source>
+        <translation>按分类</translation>
+    </message>
+    <message>
+        <source>Custom arrangement keeps folders and page positions; by category groups apps by type</source>
+        <translation>自定义排列保留文件夹和页面位置；按分类会按应用类型分组</translation>
+    </message>
+</context>
 </TS>

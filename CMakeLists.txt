@@ -277,6 +277,7 @@ if (NOT DISABLE_PRIVACY_PLUGIN)
     add_subdirectory(src/plugin-privacy)
 endif()
 add_subdirectory(src/plugin-dock)
+add_subdirectory(src/plugin-launcher)
 
 add_subdirectory(src/dock-plugins)
 
