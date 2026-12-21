@@ -2067,6 +2067,10 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>时尚模式</translation>
     </message>
     <message>
+        <source>DeepinV23Beta2 Fashion Mode</source>
+        <translation>DeepinV23Beta2时尚模式</translation>
+    </message>
+    <message>
         <source>Widgets</source>
         <translation>小组件</translation>
     </message>
