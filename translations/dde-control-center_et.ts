@@ -2053,6 +2053,14 @@ Logige sisse %1 identiteedis, et saada brauseri, aadressipoodi ja muude funktsio
         <source>Fashion Mode</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DomainPasswordErrorDialog</name>
@@ -4517,6 +4525,17 @@ Logige sisse %1 identiteedis, et saada brauseri, aadressipoodi ja muude funktsio
     <message>
         <source>None</source>
         <translation> pole</translation>
+    </message>
+</context>
+<context>
+    <name>WidgetArea</name>
+    <message>
+        <source>Widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

@@ -2066,6 +2066,14 @@ Connectez-vous à votre identifiant %1 pour accéder aux fonctionnalités et ser
         <source>Fashion Mode</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DomainPasswordErrorDialog</name>
@@ -4530,6 +4538,17 @@ Connectez-vous à votre identifiant %1 pour accéder aux fonctionnalités et ser
     <message>
         <source>None</source>
         <translation>Aucun</translation>
+    </message>
+</context>
+<context>
+    <name>WidgetArea</name>
+    <message>
+        <source>Widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

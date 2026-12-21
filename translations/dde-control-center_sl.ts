@@ -2052,6 +2052,14 @@ Prijava na %1 ID vam omogoči osebne funkcije in storitve, kot so prehodnik in T
         <source>Fashion Mode</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DomainPasswordErrorDialog</name>
@@ -4516,6 +4524,17 @@ Prijava na %1 ID vam omogoči osebne funkcije in storitve, kot so prehodnik in T
     <message>
         <source>None</source>
         <translation>Nič</translation>
+    </message>
+</context>
+<context>
+    <name>WidgetArea</name>
+    <message>
+        <source>Widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

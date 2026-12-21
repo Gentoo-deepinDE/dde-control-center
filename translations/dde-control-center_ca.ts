@@ -2064,6 +2064,14 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
         <source>Fashion Mode</source>
         <translation>Mode de moda</translation>
     </message>
+    <message>
+        <source>Widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DomainPasswordErrorDialog</name>
@@ -4528,6 +4536,17 @@ Inicieu la sessió a l&apos;ID d&apos;%1 per obtenir funcions i serveis personal
     <message>
         <source>None</source>
         <translation>Cap</translation>
+    </message>
+</context>
+<context>
+    <name>WidgetArea</name>
+    <message>
+        <source>Widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

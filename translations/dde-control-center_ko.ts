@@ -2052,6 +2052,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>Fashion Mode</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DomainPasswordErrorDialog</name>
@@ -4540,6 +4548,17 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>None</source>
         <translation>없음</translation>
+    </message>
+</context>
+<context>
+    <name>WidgetArea</name>
+    <message>
+        <source>Widgets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>
