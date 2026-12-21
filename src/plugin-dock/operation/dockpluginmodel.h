@@ -42,6 +42,7 @@ public:
 
     void setPluginVisible(const QString &pluginName, bool visible);
     void resetData(const DockItemInfos &pluginInfos);
+    const DockItemInfos &items() const { return m_dockItemInfos; }
 
 protected:
     QHash<int, QByteArray> roleNames() const override;

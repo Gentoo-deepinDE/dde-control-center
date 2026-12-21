@@ -334,7 +334,7 @@ DccObject {
         icon: "plugin"
         parentName: "personalization/dock"
         displayName: qsTr("Widgets")
-        description: qsTr("Choose which widgets appear on the Dock")
+        description: qsTr("Choose which widgets appear on the Dock and drag to reorder them")
 
         WidgetArea {}
     }

@@ -17,10 +17,13 @@ class DockPluginSortProxyModel : public QSortFilterProxyModel
     };
 
 public:
-    explicit DockPluginSortProxyModel(QObject *parent = nullptr);
+    explicit DockPluginSortProxyModel(QObject *parent = nullptr, bool preserveSourceOrder = false);
 
     DockPluginSortProxyModel::StringGroup classifyString(const QString &s) const;
 
 protected:
     bool lessThan(const QModelIndex &source_left, const QModelIndex &source_right) const override;
+
+private:
+    bool m_preserveSourceOrder;
 };

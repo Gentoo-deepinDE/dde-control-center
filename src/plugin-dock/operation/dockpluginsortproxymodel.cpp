@@ -7,8 +7,9 @@
 #include <QCollator>
 #include <QLocale>
 
-DockPluginSortProxyModel::DockPluginSortProxyModel(QObject *parent)
+DockPluginSortProxyModel::DockPluginSortProxyModel(QObject *parent, bool preserveSourceOrder)
     : QSortFilterProxyModel(parent)
+    , m_preserveSourceOrder(preserveSourceOrder)
 {
     setDynamicSortFilter(true); // 启用动态排序，当源模型数据变化时自动重新排序
     setSortRole(Qt::DisplayRole); // 默认按 displayName 排序
@@ -36,6 +37,9 @@ DockPluginSortProxyModel::StringGroup DockPluginSortProxyModel::classifyString(c
 // 按显示名，支持“数字 -> 英文 -> 中文”三段排序
 bool DockPluginSortProxyModel::lessThan(const QModelIndex &leftIndex, const QModelIndex &rightIndex) const
 {
+    if (m_preserveSourceOrder)
+        return leftIndex.row() < rightIndex.row();
+
     const QString left = sourceModel()->data(leftIndex, Qt::DisplayRole).toString();
     const QString right = sourceModel()->data(rightIndex, Qt::DisplayRole).toString();
 

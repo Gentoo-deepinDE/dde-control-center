@@ -64,7 +64,7 @@ DccDockExport::DccDockExport(QObject *parent)
 , m_pluginModel(new DockPluginModel(this))
 , m_sortProxyModel(new DockPluginSortProxyModel(this))
 , m_widgetModel(new DockPluginModel(this))
-, m_widgetSortProxyModel(new DockPluginSortProxyModel(this))
+, m_widgetSortProxyModel(new DockPluginSortProxyModel(this, true))
 , m_dconfig(Dtk::Core::DConfig::create("org.deepin.dde.shell", "org.deepin.ds.dock.taskmanager", QString(), this))
 , m_displayInter(nullptr)
 , m_displayMode(EXTEND_MODE)
@@ -173,6 +173,30 @@ void DccDockExport::loadWidgetData()
         info.dcc_icon = pluginIconStr;
     }
     m_widgetModel->resetData(infos);
+    Q_EMIT widgetItemsChanged();
+}
+
+QVariantList DccDockExport::widgetItems() const
+{
+    QVariantList items;
+    const auto &infos = m_widgetModel->items();
+    items.reserve(infos.size());
+    for (const auto &info : infos) {
+        QVariantMap item;
+        item.insert(QStringLiteral("key"), info.itemKey);
+        item.insert(QStringLiteral("name"), info.name);
+        item.insert(QStringLiteral("displayName"), info.displayName);
+        item.insert(QStringLiteral("icon"), info.dcc_icon);
+        item.insert(QStringLiteral("settingKey"), info.settingKey);
+        item.insert(QStringLiteral("visible"), info.visible);
+        items.append(item);
+    }
+    return items;
+}
+
+void DccDockExport::setWidgetOrder(const QStringList &itemKeys)
+{
+    m_dockDbusProxy->setWidgetOrder(itemKeys);
 }
 
 bool DccDockExport::combineApp() const

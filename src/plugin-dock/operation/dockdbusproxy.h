@@ -66,6 +66,7 @@ public Q_SLOTS:
     QDBusPendingReply<DockItemInfos> plugins();
     QDBusPendingReply<DockItemInfos> widgets();
     QDBusPendingReply<> setWidgetVisible(const QString &itemKey, bool visible);
+    QDBusPendingReply<> setWidgetOrder(const QStringList &itemKeys);
     QDBusPendingReply<> setItemOnDock(const QString settingKey, const QString &itemKey, bool visible);
 
 Q_SIGNALS:

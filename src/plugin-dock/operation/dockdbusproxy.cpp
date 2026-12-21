@@ -205,6 +205,13 @@ QDBusPendingReply<> DockDBusProxy::setWidgetVisible(const QString &itemKey, bool
     return m_dockInter->asyncCallWithArgumentList(QStringLiteral("setWidgetVisible"), argumentList);
 }
 
+QDBusPendingReply<> DockDBusProxy::setWidgetOrder(const QStringList &itemKeys)
+{
+    QList<QVariant> argumentList;
+    argumentList << QVariant::fromValue(itemKeys);
+    return m_dockInter->asyncCallWithArgumentList(QStringLiteral("setWidgetOrder"), argumentList);
+}
+
 QDBusPendingReply<> DockDBusProxy::setItemOnDock(const QString settingKey, const QString &itemKey, bool visible)
 {
     QList<QVariant> argumengList;

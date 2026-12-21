@@ -2071,8 +2071,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>小工具</translation>
     </message>
     <message>
-        <source>Choose which widgets appear on the Dock</source>
-        <translation>選擇顯示在工作列的小工具</translation>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation>選擇顯示在工作列的小工具，拖曳可調整順序</translation>
     </message>
 </context>
 <context>
@@ -4940,8 +4940,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>小工具</translation>
     </message>
     <message>
-        <source>Choose which widgets appear on the Dock</source>
-        <translation>選擇顯示在工作列的小工具</translation>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation>選擇顯示在工作列的小工具，拖曳可調整順序</translation>
     </message>
 </context>
 </TS>

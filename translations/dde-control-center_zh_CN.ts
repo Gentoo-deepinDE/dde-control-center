@@ -2075,8 +2075,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>小组件</translation>
     </message>
     <message>
-        <source>Choose which widgets appear on the Dock</source>
-        <translation>选择显示在任务栏的小组件</translation>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation>选择显示在任务栏的小组件，拖动可调整顺序</translation>
     </message>
 </context>
 <context>
@@ -4944,8 +4944,8 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <translation>小组件</translation>
     </message>
     <message>
-        <source>Choose which widgets appear on the Dock</source>
-        <translation>选择显示在任务栏的小组件</translation>
+        <source>Choose which widgets appear on the Dock and drag to reorder them</source>
+        <translation>选择显示在任务栏的小组件，拖动可调整顺序</translation>
     </message>
 </context>
 </TS>
