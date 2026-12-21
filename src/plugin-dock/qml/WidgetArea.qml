@@ -61,7 +61,6 @@ DccObject {
             readonly property int rowHeight: 48
             property bool dragging: false
             property string dragKey: ""
-            property bool appletAtTop: false
             property D.Palette panelColor: D.Palette {
                 normal: Qt.rgba(1, 1, 1, 1)
                 normalDark: Qt.rgba(1, 1, 1, 0.05)
@@ -72,10 +71,6 @@ DccObject {
             radius: 8
             color: listRoot.D.ColorSelector.panelColor
             clip: true
-
-            function isAppletKey(key) {
-                return key.indexOf("applet:") === 0
-            }
 
             function backendOrderKeys() {
                 const keys = []
@@ -128,8 +123,6 @@ DccObject {
             function beginDrag(key) {
                 dragging = true
                 dragKey = key
-                appletAtTop = widgetListModel.count > 0
-                    && isAppletKey(widgetListModel.get(0).itemKey)
             }
 
             function updateDrag(pointerY) {
@@ -146,19 +139,7 @@ DccObject {
                     return
 
                 const count = widgetListModel.count
-                let target = Math.floor(pointerY / rowHeight)
-                if (isAppletKey(dragKey)) {
-                    // The standalone applet (weather) is a single dock item and
-                    // stays at either end of the card widget cluster.
-                    target = pointerY < (count * rowHeight) / 2 ? 0 : count - 1
-                } else {
-                    // Keep the applet on its side while card widgets move among
-                    // themselves.
-                    const minIndex = appletAtTop ? 1 : 0
-                    const maxIndex = appletAtTop ? count - 1 : count - 2
-                    target = Math.max(minIndex, Math.min(maxIndex, target))
-                }
-                target = Math.max(0, Math.min(count - 1, target))
+                const target = Math.max(0, Math.min(count - 1, Math.floor(pointerY / rowHeight)))
                 if (target !== current)
                     widgetListModel.move(current, target, 1)
             }
