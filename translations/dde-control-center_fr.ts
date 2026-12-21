@@ -2068,11 +2068,11 @@ Connectez-vous à votre identifiant %1 pour accéder aux fonctionnalités et ser
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgets</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Choisissez les widgets affichés sur le dock et faites-les glisser pour les réorganiser</translation>
     </message>
 </context>
 <context>
@@ -4544,11 +4544,11 @@ Connectez-vous à votre identifiant %1 pour accéder aux fonctionnalités et ser
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgets</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Choisissez les widgets affichés sur le dock et faites-les glisser pour les réorganiser</translation>
     </message>
 </context>
 </TS>

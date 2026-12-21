@@ -2054,11 +2054,11 @@ Prijava na %1 ID vam omogoči osebne funkcije in storitve, kot so prehodnik in T
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Pripomočki</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Izberite pripomočke, prikazane na doku, in jih povlecite za spremembo vrstnega reda</translation>
     </message>
 </context>
 <context>
@@ -4530,11 +4530,11 @@ Prijava na %1 ID vam omogoči osebne funkcije in storitve, kot so prehodnik in T
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Pripomočki</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Izberite pripomočke, prikazane na doku, in jih povlecite za spremembo vrstnega reda</translation>
     </message>
 </context>
 </TS>

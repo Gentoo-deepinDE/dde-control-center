@@ -2055,11 +2055,11 @@ Regístrate no teu %1 ID para obter características e servicios personalizados 
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgets</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Escolle os widgets que aparecen no dock e arrástraos para reordena-los</translation>
     </message>
 </context>
 <context>
@@ -4555,11 +4555,11 @@ Regístrate no teu %1 ID para obter características e servicios personalizados 
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgets</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Escolle os widgets que aparecen no dock e arrástraos para reordena-los</translation>
     </message>
 </context>
 </TS>

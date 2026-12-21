@@ -2068,11 +2068,11 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgets</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Escolha os widgets exibidos no dock e arraste-os para reordená-los</translation>
     </message>
 </context>
 <context>
@@ -4544,11 +4544,11 @@ Inicie sessão na ID %1 para aceder a funcionalidades e serviços personalizados
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgets</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Escolha os widgets exibidos no dock e arraste-os para reordená-los</translation>
     </message>
 </context>
 </TS>

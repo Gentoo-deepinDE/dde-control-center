@@ -2055,11 +2055,11 @@ Logige sisse %1 identiteedis, et saada brauseri, aadressipoodi ja muude funktsio
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Vidinad</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Valige dokis kuvatavad vidinad ja lohistage nende ümberjärjestamiseks</translation>
     </message>
 </context>
 <context>
@@ -4531,11 +4531,11 @@ Logige sisse %1 identiteedis, et saada brauseri, aadressipoodi ja muude funktsio
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Vidinad</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Valige dokis kuvatavad vidinad ja lohistage nende ümberjärjestamiseks</translation>
     </message>
 </context>
 </TS>

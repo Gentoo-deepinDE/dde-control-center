@@ -2066,11 +2066,11 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgets</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Zgjidhni cilat widget shfaqen në dock dhe tërhiqni ato për t'i rirenditur</translation>
     </message>
 </context>
 <context>
@@ -4542,11 +4542,11 @@ Bëni hyrjen te %1 ID, që të merrni veçori dhe shërbime të personalizuara S
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgets</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Zgjidhni cilat widget shfaqen në dock dhe tërhiqni ato për t'i rirenditur</translation>
     </message>
 </context>
 </TS>

@@ -2068,11 +2068,11 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgets</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Elige qué widgets aparecen en el dock y arrástralos para reordenarlos</translation>
     </message>
 </context>
 <context>
@@ -4544,11 +4544,11 @@ Inicie sesión en Deepin ID para obtener funciones y servicios personalizados de
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgets</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Elige qué widgets aparecen en el dock y arrástralos para reordenarlos</translation>
     </message>
 </context>
 </TS>
