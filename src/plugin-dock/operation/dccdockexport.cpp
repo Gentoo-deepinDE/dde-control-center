@@ -149,6 +149,32 @@ void DccDockExport::loadPluginData()
     m_pluginModel->resetData(infos);
 }
 
+void DccDockExport::loadWidgetData()
+{
+    QDBusPendingReply<DockItemInfos> widgetInfos = m_dockDbusProxy->widgets();
+    auto infos = widgetInfos.value();
+    for (auto &info : infos) {
+        QString pluginIconStr{};
+        if (QFile::exists(QString(PLUGIN_ICON_DIR) + QDir::separator() + PLUGIN_ICON_PREFIX + info.name + ".dci")) {
+            pluginIconStr = PLUGIN_ICON_PREFIX + info.name;
+        } else if (QFile::exists(QString(PLUGIN_ICON_DIR) + QDir::separator() + info.name + ".dci")) {
+            pluginIconStr = info.name;
+        } else if (!info.dcc_icon.isEmpty() && QFile::exists(info.dcc_icon)) {
+            pluginIconStr = info.dcc_icon;
+        } else if (pluginIconMap.contains(info.itemKey)) {
+            pluginIconStr = pluginIconMap.value(info.itemKey);
+        }
+
+        QIcon tmpIcon = QIcon::fromTheme(pluginIconStr);
+        if (tmpIcon.isNull()) {
+            pluginIconStr = PLUGIN_ICON_DEFAULT;
+        }
+
+        info.dcc_icon = pluginIconStr;
+    }
+    m_widgetModel->resetData(infos);
+}
+
 bool DccDockExport::combineApp() const
 {
     return m_combineApp;
