@@ -120,6 +120,7 @@ void DccDockExport::initData()
     dciPaths.push_back(PLUGIN_ICON_DIR);
     DIconTheme::setDciThemeSearchPaths(dciPaths);
     loadPluginData();
+    loadWidgetData();
 }
 
 void DccDockExport::loadPluginData()

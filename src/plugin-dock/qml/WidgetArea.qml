@@ -14,7 +14,7 @@ DccObject {
     Connections {
         target: DccApp
         function onActiveObjectChanged(activeObject) {
-            if (activeObject && activeObject.name === "widgetArea") {
+            if (dccData && activeObject && activeObject.name === "widgetArea") {
                 dccData.loadWidgetData()
             }
         }
