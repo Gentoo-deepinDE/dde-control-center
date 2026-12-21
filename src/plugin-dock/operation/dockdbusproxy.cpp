@@ -64,6 +64,7 @@ DockDBusProxy::DockDBusProxy(QObject *parent)
     QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "showInPrimaryChanged", this, SIGNAL(ShowInPrimaryChanged(bool)));
     QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "pluginVisibleChanged", this, SIGNAL(pluginVisibleChanged(const QString &, bool)));
     QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "pluginsChanged", this, SIGNAL(pluginsChanged()));
+    QDBusConnection::sessionBus().connect(DockService, DockPath, DockInterface, "widgetsChanged", this, SIGNAL(widgetsChanged()));
 
     registDockItemType();
 }
@@ -188,6 +189,20 @@ QDBusPendingReply<DockItemInfos> DockDBusProxy::plugins()
     QDBusPendingReply<DockItemInfos> reply = m_dockInter->asyncCall(QStringLiteral("plugins"));
     reply.waitForFinished();
     return reply;
+}
+
+QDBusPendingReply<DockItemInfos> DockDBusProxy::widgets()
+{
+    QDBusPendingReply<DockItemInfos> reply = m_dockInter->asyncCall(QStringLiteral("widgets"));
+    reply.waitForFinished();
+    return reply;
+}
+
+QDBusPendingReply<> DockDBusProxy::setWidgetVisible(const QString &itemKey, bool visible)
+{
+    QList<QVariant> argumentList;
+    argumentList << QVariant::fromValue(itemKey) << QVariant::fromValue(visible);
+    return m_dockInter->asyncCallWithArgumentList(QStringLiteral("setWidgetVisible"), argumentList);
 }
 
 QDBusPendingReply<> DockDBusProxy::setItemOnDock(const QString settingKey, const QString &itemKey, bool visible)

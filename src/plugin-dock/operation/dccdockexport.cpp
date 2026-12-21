@@ -51,6 +51,9 @@ static const QMap<QString, QString> pluginIconMap = {
     , {"grand-search",   "dcc_dock_grandsearch"}
     , {"trash",          "dcc_dock_trash"}
     , {"shot-start-plugin",  "dcc_dock_shot_start_plugin"}
+    , {"system-monitor-card", "dcc_dock_systemmonitor"}
+    , {"media-card",         "dcc_dock_plug_in"}
+    , {"deepin-mail-card",   "dcc_dock_notify"}
 };
 
 DGUI_USE_NAMESPACE;
@@ -60,6 +63,8 @@ DccDockExport::DccDockExport(QObject *parent)
 , m_dockDbusProxy(new DockDBusProxy(this))
 , m_pluginModel(new DockPluginModel(this))
 , m_sortProxyModel(new DockPluginSortProxyModel(this))
+, m_widgetModel(new DockPluginModel(this))
+, m_widgetSortProxyModel(new DockPluginSortProxyModel(this))
 , m_dconfig(Dtk::Core::DConfig::create("org.deepin.dde.shell", "org.deepin.ds.dock.taskmanager", QString(), this))
 , m_displayInter(nullptr)
 , m_displayMode(EXTEND_MODE)
@@ -92,9 +97,11 @@ DccDockExport::DccDockExport(QObject *parent)
 
     // 设置排序代理模型的源模型
     m_sortProxyModel->setSourceModel(m_pluginModel);
+    m_widgetSortProxyModel->setSourceModel(m_widgetModel);
 
     connect(m_dockDbusProxy, &DockDBusProxy::pluginVisibleChanged, m_pluginModel, &DockPluginModel::setPluginVisible);
     connect(m_dockDbusProxy, &DockDBusProxy::pluginsChanged, this, &DccDockExport::loadPluginData);
+    connect(m_dockDbusProxy, &DockDBusProxy::widgetsChanged, this, &DccDockExport::loadWidgetData);
     // if it has no blur effect, dcc do not need to show multitask-view plugin
     connect(DWindowManagerHelper::instance(), &DWindowManagerHelper::hasBlurWindowChanged, this, &DccDockExport::initData);
 }

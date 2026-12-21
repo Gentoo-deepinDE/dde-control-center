@@ -27,6 +27,7 @@ class DccDockExport : public QObject
     Q_OBJECT
     Q_PROPERTY(DockDBusProxy *dockInter MEMBER m_dockDbusProxy CONSTANT)
     Q_PROPERTY(DockPluginSortProxyModel *pluginModel MEMBER m_sortProxyModel CONSTANT)
+    Q_PROPERTY(DockPluginSortProxyModel *widgetModel MEMBER m_widgetSortProxyModel CONSTANT)
     Q_PROPERTY(int displayMode READ displayMode NOTIFY displayModeChanged)
     Q_PROPERTY(int monitorCount READ monitorCount NOTIFY monitorCountChanged)
     Q_PROPERTY(bool combineApp READ combineApp WRITE setCombineApp NOTIFY combineAppChanged)
@@ -47,6 +48,7 @@ private:
 
 public Q_SLOTS:
     void loadPluginData();
+    void loadWidgetData();
     void setCombineApp(bool value);
 
 Q_SIGNALS:
@@ -58,6 +60,8 @@ private:
     DockDBusProxy *m_dockDbusProxy;
     DockPluginModel *m_pluginModel;
     DockPluginSortProxyModel *m_sortProxyModel;
+    DockPluginModel *m_widgetModel;
+    DockPluginSortProxyModel *m_widgetSortProxyModel;
     Dtk::Core::DConfig *m_dconfig;
     QDBusInterface *m_displayInter;
     WQt::OutputManager *m_outputManager = nullptr;

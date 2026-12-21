@@ -2070,6 +2070,14 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
         <source>DeepinV23Beta2 Fashion Mode</source>
         <translation>DeepinV23Beta2时尚模式</translation>
     </message>
+    <message>
+        <source>Widgets</source>
+        <translation>小组件</translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock</source>
+        <translation>选择显示在任务栏的小组件</translation>
+    </message>
 </context>
 <context>
     <name>DomainPasswordErrorDialog</name>
@@ -4927,6 +4935,17 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <message>
         <source>Custom arrangement keeps folders and page positions; by category groups apps by type</source>
         <translation>自定义排列保留文件夹和页面位置；按分类会按应用类型分组</translation>
+    </message>
+</context>
+<context>
+    <name>WidgetArea</name>
+    <message>
+        <source>Widgets</source>
+        <translation>小组件</translation>
+    </message>
+    <message>
+        <source>Choose which widgets appear on the Dock</source>
+        <translation>选择显示在任务栏的小组件</translation>
     </message>
 </context>
 </TS>

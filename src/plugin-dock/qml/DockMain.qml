@@ -329,6 +329,17 @@ DccObject {
     }
 
     DccObject {
+        name: "widgetArea"
+        weight: 890
+        icon: "plugin"
+        parentName: "personalization/dock"
+        displayName: qsTr("Widgets")
+        description: qsTr("Choose which widgets appear on the Dock")
+
+        WidgetArea {}
+    }
+
+    DccObject {
         name: "pluginArea"
         weight:900
         icon: "plugin"

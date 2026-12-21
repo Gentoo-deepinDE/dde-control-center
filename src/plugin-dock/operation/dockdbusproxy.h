@@ -64,6 +64,8 @@ public Q_SLOTS:
     QDBusPendingReply<> setPluginVisible(const QString &pluginName, bool visible);
     QDBusPendingReply<> SetShowRecent(bool visible);
     QDBusPendingReply<DockItemInfos> plugins();
+    QDBusPendingReply<DockItemInfos> widgets();
+    QDBusPendingReply<> setWidgetVisible(const QString &itemKey, bool visible);
     QDBusPendingReply<> setItemOnDock(const QString settingKey, const QString &itemKey, bool visible);
 
 Q_SIGNALS:
@@ -80,6 +82,7 @@ Q_SIGNALS:
     void pluginVisibleChanged(const QString &pluginName, bool visible) const;
     void showRecentChanged(bool) const;
     void pluginsChanged() const;
+    void widgetsChanged() const;
 
 private:
     QDBusInterface *m_daemonDockInter;
