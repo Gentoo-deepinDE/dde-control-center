@@ -2055,11 +2055,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>উইজেট</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>ডকে প্রদর্শিত উইজেট নির্বাচন করুন এবং পুনর্বিন্যাস করতে সেগুলি টেনে আনুন</translation>
     </message>
 </context>
 <context>
@@ -4555,11 +4555,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>উইজেট</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>ডকে প্রদর্শিত উইজেট নির্বাচন করুন এবং পুনর্বিন্যাস করতে সেগুলি টেনে আনুন</translation>
     </message>
 </context>
 </TS>

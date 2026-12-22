@@ -2044,11 +2044,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>విడ్జెట్‌లు</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>డాక్‌లో కనిపించే విడ్జెట్‌లను ఎంచుకోండి మరియు క్రమాన్ని మార్చడానికి లాగండి</translation>
     </message>
 </context>
 <context>
@@ -4489,11 +4489,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>విడ్జెట్‌లు</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>డాక్‌లో కనిపించే విడ్జెట్‌లను ఎంచుకోండి మరియు క్రమాన్ని మార్చడానికి లాగండి</translation>
     </message>
 </context>
 </TS>

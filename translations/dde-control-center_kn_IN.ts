@@ -2050,11 +2050,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>ವಿಜೆಟ್‌ಗಳು</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>ಡಾಕ್‌ನಲ್ಲಿ ಕಾಣುವ ವಿಜೆಟ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಮರುಕ್ರಮಗೊಳಿಸಲು ಎಳೆಯಿರಿ</translation>
     </message>
 </context>
 <context>
@@ -4510,11 +4510,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>ವಿಜೆಟ್‌ಗಳು</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>ಡಾಕ್‌ನಲ್ಲಿ ಕಾಣುವ ವಿಜೆಟ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಮರುಕ್ರಮಗೊಳಿಸಲು ಎಳೆಯಿರಿ</translation>
     </message>
 </context>
 </TS>

@@ -2050,11 +2050,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     </message>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgetoù</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Dibabit ar widgetoù a vez diskouezet er dock hag astennit anezho evit adurzhiañ</translation>
     </message>
 </context>
 <context>
@@ -4526,11 +4526,11 @@ Sign in to %1 ID to get personalized features and services of Browser, App Store
     <name>WidgetArea</name>
     <message>
         <source>Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>Widgetoù</translation>
     </message>
     <message>
         <source>Choose which widgets appear on the Dock and drag to reorder them</source>
-        <translation type="unfinished"></translation>
+        <translation>Dibabit ar widgetoù a vez diskouezet er dock hag astennit anezho evit adurzhiañ</translation>
     </message>
 </context>
 </TS>
